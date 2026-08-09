@@ -210,7 +210,7 @@ const HomeServiceSection:React.FC = () => {
                         </div>
                     </div>
                 <div className="btn-area d-flex justify-content-center bounce_up">
-                    <Link className="primary-btn6 white-bg" href="/service">
+                    <Link className="primary-btn6 white-bg" href="/blog">
                         View all Service
                         <svg width={28} height={28} viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
                             <g>

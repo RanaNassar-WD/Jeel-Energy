@@ -78,7 +78,7 @@ const HomeTeamSection:React.FC = () => {
                                               <Image width={306} height={345} src="/assets/img/home6/people-4.jpg" alt="" />
                                             <div className="team-content-wrap">
                                                 <div className="team-content">
-                                                    <span>Founder at Matrik</span>
+                                                    <span>Founder at Rana-Tech</span>
                                                     <h5>Olivern James</h5>
                                                 </div>
                                             </div>
@@ -101,7 +101,7 @@ const HomeTeamSection:React.FC = () => {
                                             <div className="team-content-wrap">
                                                 <div className="team-content">
                                                     <span>Project Manager</span>
-                                                    <h5>Owen Samuel</h5>
+                                                    <h5>Jessica Samuel</h5>
                                                 </div>
                                             </div>
                                             <div className="social-btn">
@@ -145,7 +145,7 @@ const HomeTeamSection:React.FC = () => {
                                             <div className="team-content-wrap">
                                                 <div className="team-content">
                                                     <span>Safety Officer</span>
-                                                    <h5>Mathew Julian</h5>
+                                                    <h5>Lin Julian</h5>
                                                 </div>
                                             </div>
                                             <div className="social-btn">
@@ -163,7 +163,7 @@ const HomeTeamSection:React.FC = () => {
                                     </SwiperSlide>
                                     <SwiperSlide className="swiper-slide">
                                         <div className="team-card two">
-                                            <Image width={306} height={345} src="/assets/img/home2/team-img5.png" alt="" />
+                                            <Image width={306} height={345} src="/assets/img/home6/people-5.jpg" alt="" />
                                             <div className="team-content-wrap">
                                                 <div className="team-content">
                                                     <span>Machine Operator</span>
@@ -185,11 +185,11 @@ const HomeTeamSection:React.FC = () => {
                                     </SwiperSlide>
                                     <SwiperSlide className="swiper-slide">
                                         <div className="team-card two">
-                                            <Image width={306} height={345} src="/assets/img/home2/team-img6.png" alt="" />
+                                            <Image width={306} height={345} src="/assets/img/home6/people-6.jpg" alt="" />
                                             <div className="team-content-wrap">
                                                 <div className="team-content">
                                                     <span>Process Engineer</span>
-                                                    <h5>Anthony Wyatt</h5>
+                                                    <h5>Ann Wyatt</h5>
                                                 </div>
                                             </div>
                                             <div className="social-btn">

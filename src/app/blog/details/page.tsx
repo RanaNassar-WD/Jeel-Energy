@@ -4,6 +4,7 @@ import Breadcrumb from '@/components/common/Breadcrumb'
 import Image from 'next/image'
 import Header6 from '@/components/header/Header6'
 import Footer6 from '@/components/footer/Footer6'
+import Link from 'next/link'
 
 const page = () => {
     return (
@@ -67,10 +68,10 @@ const page = () => {
                                 <div className="blog-details-img-grp">
                                     <div className="row g-4">
                                         <div className="col-md-6">
-                                            <Image width={1076} height={416} src="/assets/img/innerpages/blog-details-img1.jpg" alt="" />
+                                            <Image width={1076} height={416}src="/assets/img/home6/people-2.jpg"  alt="" />
                                         </div>
                                         <div className="col-md-6">
-                                            <Image width={1076} height={416} src="/assets/img/innerpages/blog-details-img2.jpg" alt="" />
+                                            <Image width={1076} height={416} src="/assets/img/home6/people-3.jpg"  alt="" />
                                         </div>
                                     </div>
                                 </div>
@@ -144,6 +145,146 @@ const page = () => {
                                             </button>
                                         </div>
                                     </form>
+                                </div>
+                                   
+                                <div className="single-widget mb-30">
+                                    <h5 className="widget-title">Category</h5>
+                                    <ul className="category-list">
+                                        <li>
+                                            <Link href="/service/details">
+                                                <span>
+                                                    <svg width={12} height={12} viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M0.0594069 0H12.0002V2.23531L2.25746 12.0001L0 9.76478L6.65357 3.17649L0.0594069 3.23532V0Z" />
+                                                        <path d="M12.0009 12.0002V4.4707L8.79297 7.6472V12.0002H12.0009Z" />
+                                                    </svg>
+                                                    Architecture
+                                                </span>
+                                                <span>(20)</span>
+                                            </Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/service/details">
+                                                <span>
+                                                    <svg width={12} height={12} viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M0.0594069 0H12.0002V2.23531L2.25746 12.0001L0 9.76478L6.65357 3.17649L0.0594069 3.23532V0Z" />
+                                                        <path d="M12.0009 12.0002V4.4707L8.79297 7.6472V12.0002H12.0009Z" />
+                                                    </svg>
+                                                    Renovation
+                                                </span>
+                                                <span>(15)</span>
+                                            </Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/service/details">
+                                                <span>
+                                                    <svg width={12} height={12} viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M0.0594069 0H12.0002V2.23531L2.25746 12.0001L0 9.76478L6.65357 3.17649L0.0594069 3.23532V0Z" />
+                                                        <path d="M12.0009 12.0002V4.4707L8.79297 7.6472V12.0002H12.0009Z" />
+                                                    </svg>
+                                                    Construction
+                                                </span>
+                                                <span>(25)</span>
+                                            </Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/service/details">
+                                                <span>
+                                                    <svg width={12} height={12} viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M0.0594069 0H12.0002V2.23531L2.25746 12.0001L0 9.76478L6.65357 3.17649L0.0594069 3.23532V0Z" />
+                                                        <path d="M12.0009 12.0002V4.4707L8.79297 7.6472V12.0002H12.0009Z" />
+                                                    </svg>
+                                                    Personal Architect
+                                                </span>
+                                                <span>(30)</span>
+                                            </Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/service/details">
+                                                <span>
+                                                    <svg width={12} height={12} viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M0.0594069 0H12.0002V2.23531L2.25746 12.0001L0 9.76478L6.65357 3.17649L0.0594069 3.23532V0Z" />
+                                                        <path d="M12.0009 12.0002V4.4707L8.79297 7.6472V12.0002H12.0009Z" />
+                                                    </svg>
+                                                    Woo-commerce Shop
+                                                </span>
+                                                <span>(32)</span>
+                                            </Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/service/details">
+                                                <span>
+                                                    <svg width={12} height={12} viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M0.0594069 0H12.0002V2.23531L2.25746 12.0001L0 9.76478L6.65357 3.17649L0.0594069 3.23532V0Z" />
+                                                        <path d="M12.0009 12.0002V4.4707L8.79297 7.6472V12.0002H12.0009Z" />
+                                                    </svg>
+                                                    Interior Design
+                                                </span>
+                                                <span>(35)</span>
+                                            </Link>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div className="single-widget mb-30">
+                                    <h5 className="widget-title">Popular Post </h5>
+                                    <div className="recent-post-widget mb-25">
+                                        <div className="recent-post-img">
+                                            <Link href="/blog/details"><Image width={100} height={100} src="/assets/img/home6/service-1.jpg" alt="" /></Link>
+                                        </div>
+                                        <div className="recent-post-content">
+                                            <Link href="/blog">20 January, 2025</Link>
+                                            <h6><Link href="/blog/details">Looking Inspiration Traveling The World.</Link></h6>
+                                        </div>
+                                    </div>
+                                    <div className="recent-post-widget mb-25">
+                                        <div className="recent-post-img">
+                                            <Link href="/blog/details"><Image width={100} height={100}src="/assets/img/home6/service-4.jpg" alt="" /></Link>
+                                        </div>
+                                        <div className="recent-post-content">
+                                            <Link href="/blog">12 January, 2025</Link>
+                                            <h6><Link href="/blog/details">Challenges Creating A Multi-brand System.</Link></h6>
+                                        </div>
+                                    </div>
+                                    <div className="recent-post-widget">
+                                        <div className="recent-post-img">
+                                            <Link href="/blog/details"><Image width={100} height={100} src="/assets/img/home6/service-6.jpg" alt="" /></Link>
+                                        </div>
+                                        <div className="recent-post-content">
+                                            <Link href="/blog">04 January, 2025</Link>
+                                            <h6><Link href="/blog/details">Decoding The Cloud And Deep Dive Creative.</Link></h6>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="single-widget">
+                                    <h5 className="widget-title">New Tags</h5>
+                                    <ul className="tag-list">
+                                        <li>
+                                            <Link href="/blog">#Social Media</Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/blog">#Influencer</Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/blog">#Analytics</Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/blog">#Industry</Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/blog">#Brand Strategy</Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/blog">#Remarketing</Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/blog">#Optimization</Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/blog">#Link Building</Link>
+                                        </li>
+                                        <li>
+                                            <Link href="/blog">#Marketing</Link>
+                                        </li>
+                                    </ul>
                                 </div>
                                 
                                 

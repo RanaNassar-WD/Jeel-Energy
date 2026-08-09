@@ -7,7 +7,7 @@ const HomeSubscribeSection: React.FC = () => {
             <div className="container">
                 <div className="subscribe-wrapper">
                     <div className="subscribe-img">
-                        <Image width={590} height={210} src="/assets/img/home6/subscribe.jpg" alt="" />
+                        <Image width={590} height={150} src="/assets/img/home6/subscribe.jpg" alt="" />
                     </div>
                     <div className="subscribe-content">
                         <h4>Don’t Missed Subscribe Connected Our Engineering Firm.</h4>

@@ -36,7 +36,7 @@ const Breadcrumb = ({ title, subtitle }: BreadcrumbProps) => {
             <div className="breadcrumb-img" >
                <Image
                 width={1920}
-                height={350}src="/assets/img/innerpages/breadcrumb-img1.jpg" alt="breadcrumb image" />
+                height={350}src="/assets/img/home6/all-services.jpg" alt="breadcrumb image" />
             </div>
         </div>
     )

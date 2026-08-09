@@ -45,12 +45,12 @@ const HomeFaqSection: React.FC = () => {
                                         <div className="accordion-item wow animate fadeInDown" data-wow-delay="400ms" data-wow-duration="1500ms">
                                             <h2 className="accordion-header" id="headingTwo">
                                                 <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                                    02. Is Matrik suitable for my business?
+                                                    02. Is Rana-Tech suitable for my business?
                                                 </button>
                                             </h2>
                                             <div id="collapseTwo" className="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
                                                 <div className="accordion-body">
-                                                    Discover if Matrik is the right fit for your business by exploring its tailored solutions for various industries and unique needs.
+                                                    Discover if Rana-Tech is the right fit for your business by exploring its tailored solutions for various industries and unique needs.
                                                 </div>
                                             </div>
                                         </div>
@@ -123,12 +123,12 @@ const HomeFaqSection: React.FC = () => {
                                         <div className="accordion-item">
                                             <h2 className="accordion-header" id="paymentheadingTwo">
                                                 <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#paymentcollapseTwo" aria-expanded="false" aria-controls="paymentcollapseTwo">
-                                                    02. Is Matrik suitable for my business?
+                                                    02. Is Rana-Tech suitable for my business?
                                                 </button>
                                             </h2>
                                             <div id="paymentcollapseTwo" className="accordion-collapse collapse" aria-labelledby="paymentheadingTwo" data-bs-parent="#accordionPayment">
                                                 <div className="accordion-body">
-                                                    Discover if Matrik is the right fit for your business by exploring its tailored solutions for various industries and unique needs.
+                                                    Discover if Rana-Tech is the right fit for your business by exploring its tailored solutions for various industries and unique needs.
                                                 </div>
                                             </div>
                                         </div>
@@ -201,12 +201,12 @@ const HomeFaqSection: React.FC = () => {
                                         <div className="accordion-item">
                                             <h2 className="accordion-header" id="supportheadingTwo">
                                                 <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#supportcollapseTwo" aria-expanded="false" aria-controls="supportcollapseTwo">
-                                                    02. Is Matrik suitable for my business?
+                                                    02. Is Rana-Tech suitable for my business?
                                                 </button>
                                             </h2>
                                             <div id="supportcollapseTwo" className="accordion-collapse collapse" aria-labelledby="supportheadingTwo" data-bs-parent="#accordionSupport">
                                                 <div className="accordion-body">
-                                                    Discover if Matrik is the right fit for your business by exploring its tailored solutions for various industries and unique needs.
+                                                    Discover if Rana-Tech is the right fit for your business by exploring its tailored solutions for various industries and unique needs.
                                                 </div>
                                             </div>
                                         </div>

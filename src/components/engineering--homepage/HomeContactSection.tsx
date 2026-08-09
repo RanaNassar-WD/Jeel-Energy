@@ -9,7 +9,7 @@ const HomeContactSection: React.FC = () => {
                     <div className="row gy-5 align-items-center">
                         <div className="col-lg-6 d-md-block d-none">
                             <div className="contact-img" style={{ position: 'relative', width: '600px', height: '650px' }}>
-                                <Image fill src="/assets/img/home6/contact-us.jpg" alt="Contact Us" style={{ objectFit: 'contain' }} />
+                                <Image fill sizes='' src="/assets/img/home6/contact-us.jpg" alt="Contact Us" style={{ objectFit: 'contain' }} />
                             </div>
                         </div>
                         <div className="col-lg-6">

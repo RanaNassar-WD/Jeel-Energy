@@ -102,8 +102,9 @@ const Header6: React.FC = () => {
             <div className={`right-sidebar-menu ${state.isRightSidebar ? "show-right-menu" : ""}`}>
                 <div className="right-sidebar-menu-wrap">
                     <div className="sidebar-logo-area d-flex justify-content-between align-items-center">
-                        <div className="sidebar-logo-wrap">
-                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/header-logo.svg" /></Link>
+                        <div>
+                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/header-logo2.svg" /></Link>
+                        
                         </div>
                         <div className="right-sidebar-close-btn" onClick={toggleRightSidebar}>
                             <i className="bi bi-x" />
@@ -112,7 +113,7 @@ const Header6: React.FC = () => {
                     <div className="sidebar-content-wrap">
                         <div className="title-area">
                             <span>Get In Touch With Us</span>
-                            <h2>Connect with Ratrik</h2>
+                            <h2>Connect with Rana-Tech</h2>
                             <p>Ready to take the first step towards unlocking opportunity realizing goals, and embracing innovation?</p>
                         </div>
                         <ul className="contact-area">
@@ -186,10 +187,10 @@ const Header6: React.FC = () => {
                                 <a href="#">8204 Glen Ridge DriveEndicott, NY 13760</a>
                             </li>
                         </ul>
-                        <Link href="/contact" className="all-location-btn">View All Factory Location</Link>
+                   
                     </div>
                     <div className="sidebar-bottom-area">
-                        <p>Copyright 2025 <Link href="/">Ratrik</Link> | Design By <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
+                        <p>Copyright 2025 <Link href="/">Rana-Tech</Link> | Design By <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
                     </div>
                 </div>
             </div>
@@ -235,7 +236,8 @@ const Header6: React.FC = () => {
                 <header className="style-1 engineering-header">
                     <div className="container-fluid d-flex flex-nowrap align-items-center justify-content-between">
                         <div className="company-logo">
-                            <Link href="/"><Image width={157} height={34} alt="image" className="img-fluid" src="/assets/img/header-logo-white.svg" /></Link>
+                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/header-logo-white2.svg"/></Link>
+                            
                         </div>
                         <div className={`main-menu ${state.isSidebarOpen ? "show-menu" : ""}`}>
                             <div className="mobile-logo-area d-lg-none d-flex align-items-center justify-content-between">
@@ -257,15 +259,16 @@ const Header6: React.FC = () => {
                                     </Link>
                                     <i onClick={() => toggleMenu("Services")} className={`bi bi-${state.activeMenu === "Services" ? "dash" : "plus"} dropdown-icon`} />
                                     <ul className={`sub-menu ${state.activeMenu === "Services" ? "d-block" : "none"}`}>
-                                        <li className={pathname === "/service/engineeringDetails" ? "active" : ""}><Link href="/service/engineeringDetails"><span>Services Style 01</span></Link></li>
-                                        <li className={pathname === "/service/engineeringDetails" ? "active" : ""}><Link href="/service/engineeringDetails"><span>Services Style 02</span></Link></li>
-                                        <li className={pathname === "/service/engineeringDetails" ? "active" : ""}><Link href="/service/engineeringDetails"><span>Services Style 03</span></Link></li>
+                                        <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 01</span></Link></li>
+                                        <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 02</span></Link></li>
+                                        <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 03</span></Link></li>
                                        
                                     </ul>
                                 </li>
-                                <li><a href="#scroll-section">About</a></li>
-                                  <li><a href="#scroll-contact-section">Contact</a></li>
-                                  <li><a href="#scroll-articles-section">Articles</a></li>
+                                                                <li><Link href="/#scroll-section">About</Link></li>
+                                                                    <li><Link href="/#scroll-contact-section">Contact</Link></li>
+                                  {/* <li><a href="#scroll-articles-section">Articles</a></li> */}
+                                      <li><Link href="/blog">Articles</Link></li>
                                 
                             </ul>
                             <div className="contact-area d-lg-none d-flex">

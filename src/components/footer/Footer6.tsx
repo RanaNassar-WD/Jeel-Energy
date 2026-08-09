@@ -23,7 +23,7 @@ const Footer6 = () => {
                                     <a href="https://www.google.com/maps">8204 Glen Ridge DriveEndicott, NY 13760</a>
                                 </li>
                             </ul>
-                            <Link href="/contact" className="location-btn">View All Factory Location</Link>
+                          
                         </div>
                     </div>
                 </div>
@@ -136,9 +136,9 @@ const Footer6 = () => {
                             <div className="col-lg-4 col-md-6">
                                 <div className="footer-logo-area">
                                     <Link href="/" className="footer-logo">
-                                        <Image width={160} height={60} src="/assets/img/footer-logo.svg" alt="" />
+                                        <Image width={300} height={100} src="/assets/img/footer-logo.svg" alt="" />
                                     </Link>
-                                    <p>Welcome to Matrik, where innovation meet our passion in a journey that started dream.</p>
+                                    <p>Welcome to Rana-Tech, where innovation meet our passion in a journey that started dream.</p>
                                     <div className="established">
                                         <h2>EST . 2000</h2>
                                     </div>
@@ -231,7 +231,7 @@ const Footer6 = () => {
                 <div className="container">
                     <div className="footer-bottom">
                         <div className="copyright-area">
-                            <p>Copyright 2026 <Link href="/engineering">Matrik</Link> | Design By <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
+                            <p>Copyright 2026 <Link href="/engineering">Rana-Tech</Link> | Design By <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
                         </div>
                     </div>
                 </div>

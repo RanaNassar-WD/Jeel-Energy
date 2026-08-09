@@ -36,7 +36,7 @@ const HomeFeatureSection: React.FC = () => {
                     <div className="col-xxl-9 col-xl-10 col-lg-11">
                         <ul className="feature-list">
                             <li className="single-feature wow animate fadeInDown" data-wow-delay="200ms" data-wow-duration="1500ms">
-                                <h3>1. Matrik Quality</h3>
+                                <h3>1. Rana-Tech Quality</h3>
                                 <p>Sed nisl eros, condimentum nec risussit amet finibus cons sem fusce. Advantage of thes limited-time offers &amp; start.</p>
                             </li>
                             <li className="single-feature wow animate fadeInDown" data-wow-delay="400ms" data-wow-duration="1500ms">
@@ -56,7 +56,7 @@ const HomeFeatureSection: React.FC = () => {
                                 <p>Sed nisl eros, condimentum nec risussit amet finibus cons sem fusce. Advantage of thes limited-time offers &amp; start.</p>
                             </li>
                             <li className="single-feature wow animate fadeInDown" data-wow-delay="800ms" data-wow-duration="1500ms">
-                                <h3>6. Matrik Quality</h3>
+                                <h3>6. Rana-Tech Quality</h3>
                                 <p>Sed nisl eros, condimentum nec risussit amet finibus cons sem fusce. Advantage of thes limited-time offers &amp; start.</p>
                             </li>
                         </ul>

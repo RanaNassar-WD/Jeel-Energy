@@ -75,7 +75,7 @@ const EngineeringBannerSection = () => {
                         ))}
                         <div className="banner-content-wrap" style={{ position: 'relative', zIndex: 1 }}>
                             <div className="banner-content wow animate fadeInLeft" data-wow-delay="200ms" data-wow-duration="1500ms">
-                                <h1>Modern Factory Operation Innovative Facility.</h1>
+                                <h1> Rana-Tech   Modern Factory  Innovative Facility.</h1>
                                 <div className="btn-grp">
                                     <Link className="primary-btn-blue" href="/#scroll-services-section">
                                         <span>Our Services
