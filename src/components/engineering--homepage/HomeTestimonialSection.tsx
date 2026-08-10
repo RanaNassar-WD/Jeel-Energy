@@ -1,5 +1,4 @@
 "use client";
-import Link from 'next/link'
 import React, { useMemo } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -12,9 +11,8 @@ import SwiperCore, {
 import Image from 'next/image';
 import { SwiperOptions } from 'swiper/types';
 
-SwiperCore.use([Autoplay, EffectFade, Navigation, Pagination]);
-
 const HomeTestimonialSection:React.FC = () => {
+    SwiperCore.use([Autoplay, EffectFade, Navigation, Pagination]);
     const settings:SwiperOptions = useMemo(() => {
         return {
             slidesPerView: "auto",
@@ -49,7 +47,7 @@ const HomeTestimonialSection:React.FC = () => {
                                                 <path d="M19.6777 0.801759C12.257 0.80176 8.52711 0.802201 6.55371 0.847659C5.56283 0.870484 5.039 0.903754 4.7207 0.950198C4.50492 0.981702 4.39254 1.01693 4.28027 1.06543L4.16504 1.11914L4.16309 1.11914C3.44452 1.45559 2.88647 1.95519 2.44336 2.65821L2.25977 2.97266C2.1871 3.11254 2.14437 3.19409 2.10449 3.45117C2.05844 3.74835 2.02288 4.25128 1.99707 5.22559C1.97139 6.19529 1.95525 7.6059 1.94238 9.7002L1.90723 18.2773C1.88141 26.45 1.86505 30.4165 1.98633 32.5088C2.04717 33.558 2.14098 34.0831 2.26172 34.4141C2.34659 34.6465 2.44597 34.7924 2.60742 34.9941L2.79102 35.2207L2.79688 35.2266C2.9882 35.4683 3.44864 35.8383 3.86035 36.0732L4.03321 36.165L4.03907 36.168L4.82618 36.5664L11.8916 36.5664C15.3808 36.5664 17.1937 36.5665 18.1299 36.6084C18.5759 36.6284 18.8976 36.6589 19.1094 36.7363C19.2305 36.7807 19.3842 36.8642 19.4844 37.0322C19.5777 37.1893 19.5762 37.3464 19.5762 37.3965C19.5762 38.575 19.2297 41.69 18.9102 43.6279L18.7764 44.377L18.7764 44.3779C18.3034 46.7543 17.8003 48.3985 16.9219 50.3926L16.5215 51.2715L16.5205 51.2725C14.1655 56.2775 10.6142 59.6838 4.74512 62.6445L4.16993 62.9297L4.16895 62.9307C2.58407 63.6973 1.71272 64.2449 1.21973 64.8281C0.816228 65.3056 0.638356 65.8424 0.594732 66.6787L0.58399 67.0557C0.584015 67.356 0.587347 67.5512 0.61524 67.75C0.642468 67.9439 0.695537 68.1572 0.812506 68.4727C0.933266 68.7983 1.11412 69.2142 1.38672 69.8057L2.51173 72.1895C3.05117 73.3152 3.59876 74.4141 4.04493 75.2734C4.26816 75.7034 4.46433 76.0716 4.6211 76.3516C4.78442 76.6432 4.88755 76.8051 4.92774 76.8564C5.90289 78.0467 7.52649 78.4248 9.38868 77.7334L9.76466 77.5801C20.8734 72.6721 29.3929 64.4459 33.4111 54.8545L33.7861 53.9219L33.7861 53.9209L33.9912 53.3721C34.9384 50.7308 35.7879 46.9908 36.3272 43.0635L36.4375 42.2188L36.6777 40.2324C37.1715 35.8289 37.2246 32.4848 37.2246 18.6406C37.2246 11.3455 37.2206 7.54121 37.1777 5.48145C37.1396 3.6464 37.0669 3.26457 36.9854 3.06836L36.9502 2.99219L36.9482 2.98828C36.6313 2.33387 36.0864 1.73677 35.4014 1.30176L35.0996 1.125L35.0967 1.12402L34.5039 0.801758L19.6777 0.801759Z" />
                                             </svg>
                                             <span>Great Construction Company!</span>
-                                            <p>“Feel free to customize the key features based onen the services and strategies you offer in each plan. This breakdown helps various potential clients understand the specific value they'll receive at each pricing tier These tools are fundamental for your home and industry factory build Your own studio for creative work”.</p>
+                                            <p>“Feel free to customize the key features based onen the services and strategies you offer in each plan. This breakdown helps various potential clients understand the specific value they&apos;ll receive at each pricing tier These tools are fundamental for your home and industry factory build Your own studio for creative work”.</p>
                                             <div className="author-area">
                                                 <h5>Mr. Daniel Scoot</h5>
                                                 <span>Founder, Nexaq</span>

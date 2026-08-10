@@ -1,5 +1,4 @@
 "use client";
-import Link from 'next/link'
 import React, { useMemo } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -12,8 +11,9 @@ import SwiperCore, {
 import Image from 'next/image';
 import { SwiperOptions } from 'swiper/types';
 
-SwiperCore.use([Autoplay, EffectFade, Navigation, Pagination]);
+
 const HomeTeamSection:React.FC = () => {
+    SwiperCore.use([Autoplay, EffectFade, Navigation, Pagination]);
     const settings:SwiperOptions = useMemo(() => {
         return {
             slidesPerView: "auto",

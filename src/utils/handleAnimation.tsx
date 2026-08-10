@@ -1,9 +1,9 @@
 "use client";
 
 const handleAnimation = (): void => {
-    const gsap = (window as any).gsap;
-    const SplitText = (window as any).SplitText;
-    const ScrollTrigger = (window as any).ScrollTrigger;
+    const gsap = window.gsap;
+    const SplitText = window.SplitText;
+    const ScrollTrigger = window.ScrollTrigger;
 
     if (!gsap || !SplitText || !ScrollTrigger) {
         console.error("GSAP, SplitText, or ScrollTrigger is not loaded.");

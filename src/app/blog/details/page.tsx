@@ -56,7 +56,7 @@ const page = () => {
                                             <path  d="M3.37356 27.3785C1.17851 25.0589 0 22.4572 0 18.2398C0 10.8186 5.23616 4.16708 12.8507 0.878418L14.7537 3.80026C7.64646 7.62537 6.25697 12.5891 5.70288 15.7187C6.84729 15.1293 8.34547 14.9236 9.81381 15.0593C13.6583 15.4134 16.6888 18.5536 16.6888 22.4572C16.6888 24.4254 15.903 26.313 14.5041 27.7048C13.1053 29.0965 11.2081 29.8784 9.22988 29.8784C6.94319 29.8784 4.75666 28.8394 3.37356 27.3785ZM24.6848 27.3785C22.4897 25.0589 21.3112 22.4572 21.3112 18.2398C21.3112 10.8186 26.5474 4.16708 34.1619 0.878418L36.0649 3.80026C28.9577 7.62537 27.5682 12.5891 27.0141 15.7187C28.1585 15.1293 29.6567 14.9236 31.125 15.0593C34.9695 15.4134 38 18.5536 38 22.4572C38 24.4254 37.2142 26.313 35.8153 27.7048C34.4165 29.0965 32.5193 29.8784 30.5411 29.8784C28.2544 29.8784 26.0679 28.8394 24.6848 27.3785Z" />
                                         </g>
                                     </svg>
-                                    <p>"I work with Alguneb Johnl on many projects, he always toldagona exceeds my expectations with his quality work and fastestopa tope service, very smooth and simple communication of our blog story and we develop."</p>
+                                    <p>I work with Alguneb Johnl on many projects, he always toldagona exceeds my expectations with his quality work and fastestopa tope service, very smooth and simple communication of our blog story and we develop.</p>
                                     <h4>Leslie Alexander</h4>
                                 </blockquote>
                                 <span className="line-break" />

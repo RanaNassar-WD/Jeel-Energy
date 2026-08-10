@@ -25,7 +25,14 @@ export default function ClientRoot({ children }: { children: React.ReactNode }) 
     return () => clearInterval(checkGSAPLoaded);
   }, [pathname]);
   useEffect(() => {
-    require("../../public/assets/js/confetti.browser.min");
+    const scriptId = "confetti-browser-min";
+    if (document.getElementById(scriptId)) return;
+
+    const script = document.createElement("script");
+    script.id = scriptId;
+    script.src = "/assets/js/confetti.browser.min.js";
+    script.async = true;
+    document.body.appendChild(script);
   }, []);
    useEffect(() => {
     if (pathname === "/textile") {

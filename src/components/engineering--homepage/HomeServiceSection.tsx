@@ -12,8 +12,9 @@ import SwiperCore, {
 import Image from 'next/image';
 import { SwiperOptions } from 'swiper/types';
 
-SwiperCore.use([Autoplay, EffectFade, Navigation, Pagination]);
+
 const HomeServiceSection:React.FC = () => {
+    SwiperCore.use([Autoplay, EffectFade, Navigation, Pagination]);
     const settings:SwiperOptions = useMemo(() => {
         return {
             slidesPerView: "auto",

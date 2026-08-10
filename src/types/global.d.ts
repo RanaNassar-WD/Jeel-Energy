@@ -1,8 +1,18 @@
 declare global {
+  interface SplitTextInstance {
+    lines: HTMLElement[];
+    split(options?: { type?: string }): void;
+  }
+
+  type SplitTextConstructor = new (
+    target: Element | string,
+    options?: { type?: string }
+  ) => SplitTextInstance;
+
   interface Window {
     gsap?: typeof import("gsap");
-    SplitText?: any; // যদি GSAP plugin টাইপ না থাকে, any দাও
-    ScrollTrigger?: any;
+    SplitText?: SplitTextConstructor;
+    ScrollTrigger?: unknown;
   }
 }
 

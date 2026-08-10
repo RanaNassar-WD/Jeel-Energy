@@ -59,7 +59,7 @@ const HomeBannerSection: React.FC = () => {
                                         </div>
                                     </div>
                                     <div className="btn-grp">
-                                        <Link className="primary-btn6" href="/about">
+                                       
                                             About Us More
                                             <svg width={28} height={28} viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
                                                 <g>
@@ -67,7 +67,7 @@ const HomeBannerSection: React.FC = () => {
                                                     <path d="M14.1298 27.657L22.5336 19.2532L15.4078 19.218L10.5493 24.0765L14.1298 27.657Z" />
                                                 </g>
                                             </svg>
-                                        </Link>
+                                   
                                         <Link className="primary-btn6 transparent" href="/project">
                                             View Our Work
                                             <svg width={28} height={28} viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">

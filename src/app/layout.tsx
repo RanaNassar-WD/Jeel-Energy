@@ -4,7 +4,6 @@ import "../../public/assets/css/bootstrap-icons.css";
 import "../../public/assets/css/boxicons.min.css";
 import "../../public/assets/css/animate.min.css";
 import "../../public/assets/css/swiper-bundle.min.css";
-import "../../public/assets/css/nice-select.css";
 import "../../public/assets/css/style.css";
 import { dmsans, manrope } from "../fonts/font";
 import ClientRoot from "@/components/ClientRoot";
