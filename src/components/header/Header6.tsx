@@ -3,100 +3,104 @@ import React, { useEffect, useReducer } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { useLocale } from "@/contexts/LocaleContext";
+import { getDictionary } from "../../../public/locales/dictionaries";
 
 interface State {
-  activeMenu: string;
-  activeSubMenu: string;
-  isSidebarOpen: boolean;
-  isLeftSidebarOpen: boolean;
-  isRightSidebar: boolean;
-  isLang: boolean;
-  scrollY: number;
+    activeMenu: string;
+    activeSubMenu: string;
+    isSidebarOpen: boolean;
+    isLeftSidebarOpen: boolean;
+    isRightSidebar: boolean;
+    isLang: boolean;
+    scrollY: number;
 }
 
 type Action =
-  | { type: "TOGGLE_MENU"; menu: string }
-  | { type: "TOGGLE_SUB_MENU"; subMenu: string }
-  | { type: "TOGGLE_SIDEBAR" }
-  | { type: "setScrollY"; payload: number }
-  | { type: "TOGGLE_LEFT_SIDEBAR" }
-  | { type: "TOGGLE_LANG" }
-  | { type: "TOGGLE_RIGHTSIDEBAR" };
+    | { type: "TOGGLE_MENU"; menu: string }
+    | { type: "TOGGLE_SUB_MENU"; subMenu: string }
+    | { type: "TOGGLE_SIDEBAR" }
+    | { type: "setScrollY"; payload: number }
+    | { type: "TOGGLE_LEFT_SIDEBAR" }
+    | { type: "TOGGLE_LANG" }
+    | { type: "TOGGLE_RIGHTSIDEBAR" };
 
 const initialState: State = {
-  activeMenu: "",
-  activeSubMenu: "",
-  isSidebarOpen: false,
-  isLeftSidebarOpen: false,
-  isRightSidebar: false,
-  isLang: false,
+    activeMenu: "",
+    activeSubMenu: "",
+    isSidebarOpen: false,
+    isLeftSidebarOpen: false,
+    isRightSidebar: false,
+    isLang: false,
     scrollY: 0,
 };
 
 function reducer(state: State, action: Action): State {
-  switch (action.type) {
-    case "TOGGLE_MENU":
-      return {
-        ...state,
-        activeMenu: state.activeMenu === action.menu ? "" : action.menu,
-        activeSubMenu: state.activeMenu === action.menu ? state.activeSubMenu : "",
-      };
-    case "TOGGLE_SUB_MENU":
-      return {
-        ...state,
-        activeSubMenu: state.activeSubMenu === action.subMenu ? "" : action.subMenu,
-      };
-    case "TOGGLE_SIDEBAR":
-      return { ...state, isSidebarOpen: !state.isSidebarOpen };
-    case "setScrollY":
-      return { ...state, scrollY: action.payload };
-    case "TOGGLE_LEFT_SIDEBAR":
-      return { ...state, isLeftSidebarOpen: !state.isLeftSidebarOpen };
-    case "TOGGLE_LANG":
-      return { ...state, isLang: !state.isLang };
-    case "TOGGLE_RIGHTSIDEBAR":
-      return { ...state, isRightSidebar: !state.isRightSidebar };
-    default:
-      return state;
-  }
+    switch (action.type) {
+        case "TOGGLE_MENU":
+            return {
+                ...state,
+                activeMenu: state.activeMenu === action.menu ? "" : action.menu,
+                activeSubMenu: state.activeMenu === action.menu ? state.activeSubMenu : "",
+            };
+        case "TOGGLE_SUB_MENU":
+            return {
+                ...state,
+                activeSubMenu: state.activeSubMenu === action.subMenu ? "" : action.subMenu,
+            };
+        case "TOGGLE_SIDEBAR":
+            return { ...state, isSidebarOpen: !state.isSidebarOpen };
+        case "setScrollY":
+            return { ...state, scrollY: action.payload };
+        case "TOGGLE_LEFT_SIDEBAR":
+            return { ...state, isLeftSidebarOpen: !state.isLeftSidebarOpen };
+        case "TOGGLE_LANG":
+            return { ...state, isLang: !state.isLang };
+        case "TOGGLE_RIGHTSIDEBAR":
+            return { ...state, isRightSidebar: !state.isRightSidebar };
+        default:
+            return state;
+    }
 }
 
 const Header6: React.FC = () => {
-  const [state, dispatch] = useReducer(reducer, initialState);
-  const pathname = usePathname();
+    const [state, dispatch] = useReducer(reducer, initialState);
+    const pathname = usePathname();
+    const { locale, setLocale } = useLocale();
+    const headerText = getDictionary(locale).header;
 
-  const handleScroll = () => {
-    dispatch({ type: "setScrollY", payload: window.scrollY });
-  };
+    const handleScroll = () => {
+        dispatch({ type: "setScrollY", payload: window.scrollY });
+    };
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    useEffect(() => {
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
-  useEffect(() => {
-    document.body.classList.add("engineering-home");
-  }, []);
+    useEffect(() => {
+        document.body.classList.add("engineering-home");
+    }, []);
 
-  const toggleMenu = (menu: string) => dispatch({ type: "TOGGLE_MENU", menu });
-  const toggleRightSidebar = () => dispatch({ type: "TOGGLE_RIGHTSIDEBAR" });
-  const toggleSubMenu = (subMenu: string) => dispatch({ type: "TOGGLE_SUB_MENU", subMenu });
-  const toggleSidebar = () => {
-    dispatch({ type: "TOGGLE_MENU", menu: "" });
-    dispatch({ type: "TOGGLE_SUB_MENU", subMenu: "" });
-    dispatch({ type: "TOGGLE_SIDEBAR" });
-  };
+    const toggleMenu = (menu: string) => dispatch({ type: "TOGGLE_MENU", menu });
+    const toggleRightSidebar = () => dispatch({ type: "TOGGLE_RIGHTSIDEBAR" });
 
-  const homePaths = ["/", "/industry", "/oil-gas", "/metal-industry", "/textile", "/engineering"];
-  const isHomeActive = homePaths.some((path) => (path === "/" ? pathname === "/" : pathname.startsWith(path)));
+    const toggleSidebar = () => {
+        dispatch({ type: "TOGGLE_MENU", menu: "" });
+        dispatch({ type: "TOGGLE_SUB_MENU", subMenu: "" });
+        dispatch({ type: "TOGGLE_SIDEBAR" });
+    };
 
-  const serviceRoutesPath = ["/service", "/service/style2", "/service/style3", "/service/style4", "/service/details"];
-  const isServiceActive = serviceRoutesPath.some((path) => pathname.startsWith(path));
+    const homePaths = ["/", "/industry", "/oil-gas", "/metal-industry", "/textile", "/engineering"];
+    const isHomeActive = homePaths.some((path) => (path === "/" ? pathname === "/" : pathname.startsWith(path)));
 
-  const projectPaths = ["/project", "project/metro", "/project/horizontal", "/project/infoflow", "/project/text-down", "/project/single-slider", "/project/details"];
-  const isProjectPathActive = projectPaths.some((path) => pathname.startsWith(path));
+    const serviceRoutesPath = ["/service", "/service/style2", "/service/style3", "/service/style4", "/service/details"];
+    const isServiceActive = serviceRoutesPath.some((path) => pathname.startsWith(path));
 
- 
+    const projectPaths = ["/project", "project/metro", "/project/horizontal", "/project/infoflow", "/project/text-down", "/project/single-slider", "/project/details"];
+    const isProjectPathActive = projectPaths.some((path) => pathname.startsWith(path));
+
+
     return (
         <>
             <div className={`right-sidebar-menu ${state.isRightSidebar ? "show-right-menu" : ""}`}>
@@ -104,7 +108,7 @@ const Header6: React.FC = () => {
                     <div className="sidebar-logo-area d-flex justify-content-between align-items-center">
                         <div>
                             <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/header-logo2.svg" /></Link>
-                        
+
                         </div>
                         <div className="right-sidebar-close-btn" onClick={toggleRightSidebar}>
                             <i className="bi bi-x" />
@@ -112,9 +116,9 @@ const Header6: React.FC = () => {
                     </div>
                     <div className="sidebar-content-wrap">
                         <div className="title-area">
-                            <span>Get In Touch With Us</span>
-                            <h2>Connect with Rana-Tech</h2>
-                            <p>Ready to take the first step towards unlocking opportunity realizing goals, and embracing innovation?</p>
+                            <span>{headerText.getInTouch}</span>
+                            <h2>{headerText.contectWithJeel}</h2>
+                            <p>{headerText.contactBody}</p>
                         </div>
                         <ul className="contact-area">
                             <li>
@@ -127,7 +131,7 @@ const Header6: React.FC = () => {
                                         </svg>
                                     </div>
                                     <div className="content">
-                                        <span>CALL ANY TIME</span>
+                                        <span>{headerText.callUs}</span>
                                         <h6><a href="tel:29658718617">2-965-871-8617</a></h6>
                                     </div>
                                 </div>
@@ -155,7 +159,7 @@ const Header6: React.FC = () => {
                                         </svg>
                                     </div>
                                     <div className="content">
-                                        <span>Follow Us</span>
+                                        <span>{headerText.followUs}</span>
                                         <h6><a href="https://www.facebook.com/">Facebook,</a> <a href="https://www.linkedin.com/">LinkedIn,</a> <a href="https://www.instagram.com/">Instagram,</a></h6>
                                     </div>
                                 </div>
@@ -171,7 +175,7 @@ const Header6: React.FC = () => {
                                         </svg>
                                     </div>
                                     <div className="content">
-                                        <span>SAY HELLO</span>
+                                        <span>{headerText.sayHello}</span>
                                         <h6><a href="mailto:info@example.com">info@example.com</a></h6>
                                     </div>
                                 </div>
@@ -179,18 +183,18 @@ const Header6: React.FC = () => {
                         </ul>
                         <ul className="address-area">
                             <li className="single-address">
-                                <span>NEW YORK</span>
-                                <a href="#">8204 Glen Ridge DriveEndicott, NY 13760</a>
+                                <span>{headerText.city}</span>
+                                <a href="#">{headerText.address}</a>
                             </li>
                             <li className="single-address">
                                 <span>WASHINGTON DC</span>
                                 <a href="#">8204 Glen Ridge DriveEndicott, NY 13760</a>
                             </li>
                         </ul>
-                   
+
                     </div>
                     <div className="sidebar-bottom-area">
-                        <p>Copyright 2025 <Link href="/">Rana-Tech</Link> | Design By <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
+                        <p>{headerText.copyright} <Link href="/">{headerText.jeelEnergy}</Link> | {headerText.designedBy} <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
                     </div>
                 </div>
             </div>
@@ -229,29 +233,34 @@ const Header6: React.FC = () => {
                                 <path d="M9 3.55469C7.38457 3.55469 6.07031 4.86895 6.07031 6.48438C6.07031 8.0998 7.38457 9.41406 9 9.41406C10.6154 9.41406 11.9297 8.0998 11.9297 6.48438C11.9297 4.86895 10.6154 3.55469 9 3.55469ZM9 8.24219C8.03074 8.24219 7.24219 7.45363 7.24219 6.48438C7.24219 5.51512 8.03074 4.72656 9 4.72656C9.96926 4.72656 10.7578 5.51512 10.7578 6.48438C10.7578 7.45363 9.96926 8.24219 9 8.24219Z">
                                 </path>
                             </svg>
-                            <a href="#">Capital Office, 124 City Road, London</a>
+                            <a href="#">{headerText.address}</a>
                         </div>
                     </div>
                 </div>
                 <header className="style-1 engineering-header">
                     <div className="container-fluid d-flex flex-nowrap align-items-center justify-content-between">
                         <div className="company-logo">
-                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/header-logo-white2.svg"/></Link>
-                            
+                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/header-logo-white2.svg" /></Link>
+
                         </div>
+
                         <div className={`main-menu ${state.isSidebarOpen ? "show-menu" : ""}`}>
+
                             <div className="mobile-logo-area d-lg-none d-flex align-items-center justify-content-between">
                                 <Link href="/" className="mobile-logo-wrap">
-                                    <Image width={157} height={34} alt="image" className="img-fluid" src="/assets/img/header-logo.svg" />
+                                    <Image width={157} height={34} alt="image" className="img-fluid" src="/assets/img/header-logo2.svg" />
                                 </Link>
+
                                 <div className="menu-close-btn" onClick={toggleSidebar}>
                                     <i className="bi bi-x" />
                                 </div>
                             </div>
+
+
                             <ul className="menu-list">
-                               
-                                <li className={`menu-item-has-children  ${isHomeActive  ? "active" : ""}`}>
-                                    <Link href="#scroll-services-section" className="drop-down">Services
+
+                                <li className={`menu-item-has-children  ${isHomeActive ? "active" : ""}`}>
+                                    <Link href="#scroll-services-section" className="drop-down">{headerText.services}
                                         <svg width={10} height={10} viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M10 0.0495054L10 10.0001L8.13725 10.0001L-8.22301e-08 1.8812L1.86275 -3.55691e-07L7.35294 5.5446L7.30392 0.0495053L10 0.0495054Z" />
                                             <path d="M-9.6438e-05 10.0002L6.27441 10.0002L3.62736 7.32687L-9.63211e-05 7.32687L-9.6438e-05 10.0002Z" />
@@ -262,15 +271,15 @@ const Header6: React.FC = () => {
                                         <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 01</span></Link></li>
                                         <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 02</span></Link></li>
                                         <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 03</span></Link></li>
-                                       
+
                                     </ul>
                                 </li>
-                                                                <li><Link href="/#scroll-section">About</Link></li>
-                                                                    <li><Link href="/#scroll-contact-section">Contact</Link></li>
-                                  {/* <li><a href="#scroll-articles-section">Articles</a></li> */}
-                                      <li><Link href="/blog">Articles</Link></li>
-                                
+                                <li><Link href="/#scroll-section">{headerText.about}</Link></li>
+                                <li><Link href="/#scroll-contact-section">{headerText.contact}</Link></li>
+                                <li><Link href="/blog">{headerText.articles}</Link></li>
+
                             </ul>
+
                             <div className="contact-area d-lg-none d-flex">
                                 <div className="icon">
                                     <svg width={22} height={22} viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
@@ -280,12 +289,38 @@ const Header6: React.FC = () => {
                                     </svg>
                                 </div>
                                 <div className="content">
-                                    <span>Any Question</span>
+                                    <span>{headerText.questions}</span>
                                     <a href="tel:990737621432">+990-737 621 432</a>
                                 </div>
                             </div>
                         </div>
+                        <div className="flex justify-content-center align-items-center">
+                            <button
+                                type="button"
+                                onClick={() => setLocale(locale === "en" ? "ar" : "en")}
+                                className="locale-switcher"
+                                aria-label={locale === "ar" ? headerText.switchToEnglish : headerText.switchToArabic}
+                                style={{ border: 0, background: "transparent", color: "white", marginInlineEnd: "12px", cursor: "pointer", fontWeight: 700 }}
+                            >
+                                <svg
+                                    width={18}
+                                    height={18}
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={1.8}
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    style={{ verticalAlign: "middle", marginInlineEnd: "6px" }}
+                                >
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                </svg>
+                                {headerText.switchLabel}
+                            </button>
+                        </div>
                         <div className="nav-right">
+
                             <div className="contact-area d-lg-flex d-none">
                                 <div className="icon">
                                     <svg width={22} height={22} viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
@@ -295,7 +330,7 @@ const Header6: React.FC = () => {
                                     </svg>
                                 </div>
                                 <div className="content">
-                                    <span>Any Question</span>
+                                    <span>{headerText.questions}</span>
                                     <a href="tel:990737621432">+990-737 621 432</a>
                                 </div>
                             </div>
@@ -305,7 +340,7 @@ const Header6: React.FC = () => {
                                     <rect x="2.80078" y="5.6" width="11.2" height="2.79999" rx="1.4" />
                                     <rect y="12.6" width="11.2" height="1.4" rx="0.699998" />
                                 </svg>
-                                <span>GET IN TOUCH</span>
+                                <span>{headerText.getInTouch}</span>
                             </div>
                             <div className="sidebar-button mobile-menu-btn" onClick={toggleSidebar}>
                                 <svg width={20} height={20} viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">

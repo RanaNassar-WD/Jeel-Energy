@@ -1,10 +1,13 @@
+"use client"
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
+import { useLocale } from '@/contexts/LocaleContext'
 
 const Footer6 = () => {
-  return (
-    <footer className="footer-section style-5">
+    const { isArabic } = useLocale();
+    return (
+        <footer className="footer-section style-5">
             <div className="footer-wrapper">
                 <div className="footer-top-area">
                     <div className="container">
@@ -23,7 +26,7 @@ const Footer6 = () => {
                                     <a href="https://www.google.com/maps">8204 Glen Ridge DriveEndicott, NY 13760</a>
                                 </li>
                             </ul>
-                          
+
                         </div>
                     </div>
                 </div>
@@ -138,7 +141,7 @@ const Footer6 = () => {
                                     <Link href="/" className="footer-logo">
                                         <Image width={300} height={100} src="/assets/img/footer-logo.svg" alt="" />
                                     </Link>
-                                    <p>Welcome to Rana-Tech, where innovation meet our passion in a journey that started dream.</p>
+                                    <p>{isArabic ? "مرحبًا بكم في جيل للطاقة، حيث تجمع خبرتنا شغفنا بالابتكار لتقديم حلول موثوقة." : "Welcome to Jeel Energy, where innovation meets expertise and dependable engineering solutions."}</p>
                                     <div className="established">
                                         <h2>EST . 2000</h2>
                                     </div>
@@ -237,7 +240,7 @@ const Footer6 = () => {
                 </div>
             </div>
         </footer>
-  )
+    )
 }
 
 export default Footer6
