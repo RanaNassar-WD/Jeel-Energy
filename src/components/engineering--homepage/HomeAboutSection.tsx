@@ -6,11 +6,29 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useLocale } from '@/contexts/LocaleContext'
 import { getDictionary } from "../../../public/locales/dictionaries";
+import { getApiUrl } from "@/services/api-url";
 
 interface AboutContent {
     about_en: string | null;
     about_ar: string | null;
     logo: string | null;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isNullableString(value: unknown): value is string | null {
+    return value === null || typeof value === "string";
+}
+
+function isAboutContent(value: unknown): value is AboutContent {
+    return (
+        isRecord(value) &&
+        isNullableString(value.about_en) &&
+        isNullableString(value.about_ar) &&
+        isNullableString(value.logo)
+    );
 }
 
 const HomeAboutSection: React.FC = () => {
@@ -20,11 +38,42 @@ const HomeAboutSection: React.FC = () => {
     const [about, setAbout] = useState<AboutContent | null>(null);
 
     useEffect(() => {
-        fetch("https://jeel-energy.com/api/about-us", { headers: { Accept: "application/json" } })
-            .then((response) => response.ok ? response.json() : null)
-            .then((data: AboutContent | null) => setAbout(data))
-            .catch(() => setAbout(null));
+        const controller = new AbortController();
+
+        async function loadAbout() {
+            try {
+                const response = await fetch(getApiUrl("/about-us"), {
+                    headers: { Accept: "application/json" },
+                    cache: "no-store",
+                    signal: controller.signal,
+                });
+                if (!response.ok) {
+                    throw new Error(`About API request failed with status ${response.status}.`);
+                }
+
+                const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+                if (!contentType.includes("application/json")) {
+                    throw new Error("About API returned a non-JSON response.");
+                }
+
+                const data: unknown = await response.json();
+                if (data !== null && !isAboutContent(data)) {
+                    throw new Error("About API returned an invalid response.");
+                }
+                setAbout(data);
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    console.error("Unable to load about content.", error);
+                }
+            }
+        }
+
+        void loadAbout();
+        return () => controller.abort();
     }, []);
+
+    const description = locale === "ar" ? about?.about_ar : about?.about_en;
+
     return (
         <div className="home6-about-section mb-120" id="scroll-section">
             <div className="container">
@@ -34,7 +83,7 @@ const HomeAboutSection: React.FC = () => {
                             <div className="section-title five">
                                 <span>{aboutText.header}</span>
                                 <h2>{aboutText.title}</h2>
-                                <p>{aboutText.description}</p>
+                                <p style={{ whiteSpace: "pre-line" }}>{description ?? ""}</p>
                             </div>
                             <div className="experience-area">
                                 <Counter
@@ -52,7 +101,24 @@ const HomeAboutSection: React.FC = () => {
                     <div className="col-lg-5">
                         <div className="about-img-wrap magnetic-item">
                             <div className="about-img">
-                                <Image width={526} height={490} src="/assets/img/home6/about-us-engineering.jpg" alt="" />
+                                {about?.logo && (
+                                    <div
+                                        style={{
+                                            position: "relative",
+                                            width: "100%",
+                                            maxWidth: "526px",
+                                            aspectRatio: "526 / 490",
+                                        }}
+                                    >
+                                        <Image
+                                            fill
+                                            sizes="(max-width: 991px) 100vw, 526px"
+                                            src={about.logo}
+                                            alt=""
+                                            style={{ objectFit: "contain", clipPath: "none" }}
+                                        />
+                                    </div>
+                                )}
                                 <Link href="/#scroll-section" className="about-btn">About Us More</Link>
                             </div>
 

@@ -1,57 +1,22 @@
 "use client"
 import Image from 'next/image'
-import React, { FormEvent, useState } from 'react'
 import { useLocale } from '@/contexts/LocaleContext'
 import { getDictionary } from "../../../public/locales/dictionaries";
+import { useContactForm } from "@/hooks/useContactForm";
 
-interface ContactErrors {
-    [field: string]: string[] | undefined;
-}
-
-const HomeContactSection: React.FC = () => {
-    const [errors, setErrors] = useState<ContactErrors>({});
-    const [status, setStatus] = useState("");
-    const [submitting, setSubmitting] = useState(false);
+const HomeContactSection = () => {
     const { locale } = useLocale();
     const contactText = getDictionary(locale).form;
-    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        setSubmitting(true);
-        setErrors({});
-        setStatus("");
-
-        const form = event.currentTarget;
-        const formData = new FormData(form);
-        const payload = {
-            fullName: String(formData.get("fullName") ?? ""),
-            email: String(formData.get("email") ?? ""),
-            phone: String(formData.get("phone") ?? ""),
-            subject: String(formData.get("subject") ?? ""),
-            message: String(formData.get("message") ?? ""),
-        };
-
-        try {
-            const response = await fetch("https://jeel-energy.com/api/contact-us", {
-                method: "POST",
-                headers: { Accept: "application/json", "Content-Type": "application/json" },
-                body: JSON.stringify(payload),
-            });
-            const data = await response.json();
-
-            if (response.status === 201 && data.success === "true") {
-                setStatus(contactText.success);
-                form.reset();
-            } else if (response.status === 422) {
-                setErrors(data.errors ?? {});
-            } else {
-                setStatus(contactText.error422);
-            }
-        } catch {
-            setStatus(contactText.error500);
-        } finally {
-            setSubmitting(false);
-        }
-    };
+    const {
+        errors,
+        values,
+        status,
+        submitting,
+        updateField,
+        validateOnBlur,
+        handleSubmit,
+        dismissStatus,
+    } = useContactForm(contactText);
 
     return (
         <div className="home6-contact-section mb-120" id="scroll-contact-section">
@@ -65,41 +30,93 @@ const HomeContactSection: React.FC = () => {
                         </div>
                         <div className="col-lg-6">
                             <div className="contact-form-wrap">
-                                <form onSubmit={handleSubmit}>
+                                <form onSubmit={handleSubmit} noValidate>
                                     <div className="row g-4">
                                         <div className="col-md-12">
                                             <div className="form-inner">
-                                                <label>{contactText.name}</label>
-                                                <input type="text" name="fullName" required />
-                                                {errors.fullName?.[0] && <small className="text-danger">{errors.fullName[0]}</small>}
+                                                <label htmlFor="contact-fullName">{contactText.name}</label>
+                                                <input
+                                                    id="contact-fullName"
+                                                    type="text"
+                                                    name="fullName"
+                                                    autoComplete="name"
+                                                    value={values.fullName}
+                                                    onChange={(event) => updateField("fullName", event.target.value)}
+                                                    onBlur={() => validateOnBlur("fullName")}
+                                                    required
+                                                    aria-invalid={Boolean(errors.fullName)}
+                                                    aria-describedby={errors.fullName ? "contact-fullName-error" : undefined}
+                                                />
+                                                {errors.fullName && <small id="contact-fullName-error" className="text-danger">{errors.fullName}</small>}
                                             </div>
                                         </div>
                                         <div className="col-md-6">
                                             <div className="form-inner">
-                                                <label>{contactText.email}</label>
-                                                <input type="email" name="email" required />
-                                                {errors.email?.[0] && <small className="text-danger">{errors.email[0]}</small>}
+                                                <label htmlFor="contact-email">{contactText.email}</label>
+                                                <input
+                                                    id="contact-email"
+                                                    type="email"
+                                                    name="email"
+                                                    autoComplete="email"
+                                                    value={values.email}
+                                                    onChange={(event) => updateField("email", event.target.value)}
+                                                    onBlur={() => validateOnBlur("email")}
+                                                    required
+                                                    aria-invalid={Boolean(errors.email)}
+                                                    aria-describedby={errors.email ? "contact-email-error" : undefined}
+                                                />
+                                                {errors.email && <small id="contact-email-error" className="text-danger">{errors.email}</small>}
                                             </div>
                                         </div>
                                         <div className="col-md-6">
                                             <div className="form-inner">
-                                                <label>{contactText.phone}</label>
-                                                <input type="text" name="phone" required />
-                                                {errors.phone?.[0] && <small className="text-danger">{errors.phone[0]}</small>}
+                                                <label htmlFor="contact-phone">{contactText.phone}</label>
+                                                <input
+                                                    id="contact-phone"
+                                                    type="text"
+                                                    name="phone"
+                                                    autoComplete="tel"
+                                                    value={values.phone}
+                                                    onChange={(event) => updateField("phone", event.target.value)}
+                                                    onBlur={() => validateOnBlur("phone")}
+                                                    required
+                                                    aria-invalid={Boolean(errors.phone)}
+                                                    aria-describedby={errors.phone ? "contact-phone-error" : undefined}
+                                                />
+                                                {errors.phone && <small id="contact-phone-error" className="text-danger">{errors.phone}</small>}
                                             </div>
                                         </div>
                                         <div className="col-md-12">
                                             <div className="form-inner">
-                                                <label>{contactText.subject}</label>
-                                                <input type="text" name="subject" required />
-                                                {errors.subject?.[0] && <small className="text-danger">{errors.subject[0]}</small>}
+                                                <label htmlFor="contact-subject">{contactText.subject}</label>
+                                                <input
+                                                    id="contact-subject"
+                                                    type="text"
+                                                    name="subject"
+                                                    value={values.subject}
+                                                    onChange={(event) => updateField("subject", event.target.value)}
+                                                    onBlur={() => validateOnBlur("subject")}
+                                                    required
+                                                    aria-invalid={Boolean(errors.subject)}
+                                                    aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+                                                />
+                                                {errors.subject && <small id="contact-subject-error" className="text-danger">{errors.subject}</small>}
                                             </div>
                                         </div>
                                         <div className="col-md-12">
                                             <div className="form-inner">
-                                                <label>{contactText.message}</label>
-                                                <textarea name="message" required />
-                                                {errors.message?.[0] && <small className="text-danger">{errors.message[0]}</small>}
+                                                <label htmlFor="contact-message">{contactText.message}</label>
+                                                <textarea
+                                                    id="contact-message"
+                                                    name="message"
+                                                    value={values.message}
+                                                    onChange={(event) => updateField("message", event.target.value)}
+                                                    onBlur={() => validateOnBlur("message")}
+                                                    required
+                                                    aria-invalid={Boolean(errors.message)}
+                                                    aria-describedby={errors.message ? "contact-message-error" : undefined}
+                                                />
+                                                {errors.message && <small id="contact-message-error" className="text-danger">{errors.message}</small>}
                                             </div>
                                         </div>
                                         {/* <div className="col-lg-12">
@@ -113,7 +130,6 @@ const HomeContactSection: React.FC = () => {
                                             </div>
                                         </div> */}
                                     </div>
-                                    {status && <div className="mt-3" role="status">{status}</div>}
                                     <button type="submit" className="primary-btn6" disabled={submitting}>
                                         {submitting ? contactText.sending : contactText.submit}
                                         <svg width={28} height={28} viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
@@ -127,6 +143,37 @@ const HomeContactSection: React.FC = () => {
                             </div>
                         </div>
                     </div>
+                    {status && (
+                        <div
+                            className={`contact-toast contact-toast--${status.type}`}
+                            role={status.type === "error" ? "alert" : "status"}
+                            aria-live={status.type === "error" ? "assertive" : "polite"}
+                            aria-atomic="true"
+                        >
+                            <span className="contact-toast__icon" aria-hidden="true">
+                                {status.type === "success" ? (
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="m6 12.5 4 4L18.5 8" />
+                                    </svg>
+                                ) : (
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 7v6m0 4h.01M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z" />
+                                    </svg>
+                                )}
+                            </span>
+                            <p className="contact-toast__message">{status.message}</p>
+                            <button
+                                type="button"
+                                className="contact-toast__close"
+                                onClick={dismissStatus}
+                                aria-label={contactText.dismiss}
+                            >
+                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <path d="m5 5 10 10M15 5 5 15" />
+                                </svg>
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

@@ -3,47 +3,39 @@ import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 import { useLocale } from '@/contexts/LocaleContext'
+import { getDictionary } from "../../../public/locales/dictionaries";
+import { getSocialHref, SOCIAL_PLATFORMS, useContacts } from "@/components/common/Contacts";
 
 const Footer6 = () => {
-    const { isArabic } = useLocale();
+    const { locale } = useLocale();
+    const footerText = getDictionary(locale).footer;
+    const contacts = useContacts();
+    const email = contacts.email ?? "";
+    const phoneNumbers = [contacts.first_phone_number, contacts.second_phone_number]
+        .filter((phone): phone is string => Boolean(phone?.trim()));
+    const address = (locale === "ar" ? contacts.address_ar : contacts.address_en) ?? "";
+    const socialLinks = SOCIAL_PLATFORMS.flatMap((platform) => {
+        const href = getSocialHref(contacts[platform.key]);
+        return href ? [{ ...platform, href }] : [];
+    });
     return (
         <footer className="footer-section style-5">
             <div className="footer-wrapper">
-                <div className="footer-top-area">
-                    <div className="container">
-                        <div className="address-area">
-                            <ul className="address-list">
-                                <li className="single-address">
-                                    <span>NEW YORK</span>
-                                    <a href="https://www.google.com/maps">8204 Glen Ridge DriveEndicott, NY 13760</a>
-                                </li>
-                                <li className="single-address">
-                                    <span>WASHINGTON DC</span>
-                                    <a href="https://www.google.com/maps">8204 Glen Ridge DriveEndicott, NY 13760</a>
-                                </li>
-                                <li className="single-address">
-                                    <span>NEW YORK</span>
-                                    <a href="https://www.google.com/maps">8204 Glen Ridge DriveEndicott, NY 13760</a>
-                                </li>
-                            </ul>
 
-                        </div>
-                    </div>
-                </div>
                 <div className="footer-menu-and-address-wrap">
                     <div className="container-fliud">
                         <div className="row gy-5 align-items-center">
                             <div className="col-lg-4 col-md-6">
                                 <div className="menu-wrap">
-                                    <div className="footer-widget">
+                                    <div className="footer-widget" style={{ paddingRight: "20px", paddingLeft: "20px" }}>
                                         <div className="widget-title">
-                                            <h5>COMPANY</h5>
+                                            <h5>{footerText.company}</h5>
                                         </div>
                                         <div className="menu-container">
                                             <ul className="widget-list">
                                                 <li>
                                                     <Link href="/about">
-                                                        About Us
+                                                        {footerText.aboutUs}
                                                         <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
                                                             <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
@@ -51,17 +43,18 @@ const Footer6 = () => {
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/our-team">
-                                                        Meet Our Team
+                                                    <Link href="/about">
+                                                        {footerText.contactUs}
                                                         <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
                                                             <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
                                                         </svg>
                                                     </Link>
                                                 </li>
+
                                                 <li>
                                                     <Link href="/project">
-                                                        Our Project
+                                                        {footerText.ourProject}
                                                         <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
                                                             <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
@@ -70,7 +63,7 @@ const Footer6 = () => {
                                                 </li>
                                                 <li>
                                                     <Link href="/blog">
-                                                        Blog &amp; Article
+                                                        {footerText.blogAndArticle}
                                                         <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
                                                             <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
@@ -78,62 +71,19 @@ const Footer6 = () => {
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/service">
-                                                        Solutions
+                                                    <Link href="/">
+                                                        {footerText.home}
                                                         <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
                                                             <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
                                                         </svg>
                                                     </Link>
                                                 </li>
+
                                             </ul>
                                         </div>
                                     </div>
-                                    <div className="footer-widget">
-                                        <div className="widget-title">
-                                            <h5>CAREER</h5>
-                                        </div>
-                                        <div className="menu-container">
-                                            <ul className="widget-list">
-                                                <li>
-                                                    <Link href="/career">
-                                                        Open Positions
-                                                        <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
-                                                            <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
-                                                        </svg>
-                                                    </Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/career">
-                                                        Students
-                                                        <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
-                                                            <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
-                                                        </svg>
-                                                    </Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/career">
-                                                        Diversity &amp; Inclusion
-                                                        <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
-                                                            <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
-                                                        </svg>
-                                                    </Link>
-                                                </li>
-                                                <li>
-                                                    <Link href="/career">
-                                                        Factory Employ
-                                                        <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
-                                                            <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
-                                                        </svg>
-                                                    </Link>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
+
                                 </div>
                             </div>
                             <div className="col-lg-4 col-md-6">
@@ -141,9 +91,9 @@ const Footer6 = () => {
                                     <Link href="/" className="footer-logo">
                                         <Image width={300} height={100} src="/assets/img/footer-logo.svg" alt="" />
                                     </Link>
-                                    <p>{isArabic ? "مرحبًا بكم في جيل للطاقة، حيث تجمع خبرتنا شغفنا بالابتكار لتقديم حلول موثوقة." : "Welcome to Jeel Energy, where innovation meets expertise and dependable engineering solutions."}</p>
+                                    <p>{footerText.description}</p>
                                     <div className="established">
-                                        <h2>EST . 2000</h2>
+                                        <h2>{footerText.established}</h2>
                                     </div>
                                 </div>
                             </div>
@@ -151,27 +101,17 @@ const Footer6 = () => {
                                 <div className="social-and-address-area">
                                     <div className="footer-widget">
                                         <div className="widget-title">
-                                            <h5>SOCIAL</h5>
+                                            <h5>{footerText.social}</h5>
                                         </div>
                                         <ul className="social-area">
-                                            <li>
-                                                <a href="https://www.linkedin.com/">
-                                                    <i className="bi bi-linkedin" />
-                                                    LinkedIn
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="https://www.facebook.com/">
-                                                    <i className="bi bi-facebook" />
-                                                    Facebook
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="https://www.instagram.com/">
-                                                    <i className="bi bi-instagram" />
-                                                    Instagram
-                                                </a>
-                                            </li>
+                                            {socialLinks.map((social) => (
+                                                <li key={social.key}>
+                                                    <a href={social.href} target="_blank" rel="noopener noreferrer">
+                                                        <i className={`bi ${social.icon}`} />
+                                                        {social.name}
+                                                    </a>
+                                                </li>
+                                            ))}
                                         </ul>
                                     </div>
                                     <ul className="contact-area">
@@ -185,8 +125,15 @@ const Footer6 = () => {
                                                     </svg>
                                                 </div>
                                                 <div className="content">
-                                                    <span>CALL ANY TIME</span>
-                                                    <h6><a href="tel:29658718617">2-965-871-8617</a></h6>
+                                                    <span>{footerText.callAnyTime}</span>
+                                                    <h6>
+                                                        {phoneNumbers.map((phone, index) => (
+                                                            <React.Fragment key={`${phone}-${index}`}>
+                                                                <a href={`tel:${phone}`}>{phone}</a>
+                                                                {index < phoneNumbers.length - 1 ? " / " : ""}
+                                                            </React.Fragment>
+                                                        ))}
+                                                    </h6>
                                                 </div>
                                             </div>
                                             <svg className="arrow" width={8} height={29} viewBox="0 0 8 29" xmlns="http://www.w3.org/2000/svg">
@@ -202,8 +149,8 @@ const Footer6 = () => {
                                                     </svg>
                                                 </div>
                                                 <div className="content">
-                                                    <span>ADDRESS</span>
-                                                    <h6><a href="#">Dhaka, Bangladesh</a></h6>
+                                                    <span>{footerText.addressLabel}</span>
+                                                    <h6><a href="#">{address}</a></h6>
                                                 </div>
                                             </div>
                                             <svg className="arrow" width={8} height={29} viewBox="0 0 8 29" xmlns="http://www.w3.org/2000/svg">
@@ -218,8 +165,8 @@ const Footer6 = () => {
                                                     </svg>
                                                 </div>
                                                 <div className="content">
-                                                    <span>SAY HELLO</span>
-                                                    <h6><a href="mailto:info@example.com">info@example.com</a></h6>
+                                                    <span>{footerText.sayHello}</span>
+                                                    <h6><a href={email ? `mailto:${email}` : undefined}>{email}</a></h6>
                                                 </div>
                                             </div>
                                         </li>
@@ -234,7 +181,7 @@ const Footer6 = () => {
                 <div className="container">
                     <div className="footer-bottom">
                         <div className="copyright-area">
-                            <p>Copyright 2026 <Link href="/engineering">Rana-Tech</Link> | Design By <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
+                            <p>{footerText.copyright} <Link href="/engineering"></Link> | {footerText.designedBy} <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
                         </div>
                     </div>
                 </div>

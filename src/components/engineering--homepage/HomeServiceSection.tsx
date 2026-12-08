@@ -1,48 +1,59 @@
 "use client";
-import Link from 'next/link'
+
+import Image from "next/image";
+import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import SwiperCore, { Autoplay, EffectFade, Navigation, Pagination } from "swiper";
+import type { SwiperOptions } from "swiper/types";
 import { useLocale } from "@/contexts/LocaleContext";
 import { getDictionary } from "../../../public/locales/dictionaries";
+import { getAllServices, type ServiceSummary } from "@/services/service-api";
 
-interface Service {
-    id: number;
-    title_en: string | null;
-    title_ar: string | null;
-    description_en: string | null;
-    description_ar: string | null;
-    file_name: string | null;
-}
-
-import { Swiper, SwiperSlide } from "swiper/react";
-import SwiperCore, {
-    Autoplay,
-    EffectFade,
-    Navigation,
-    Pagination,
-} from "swiper";
-import Image from 'next/image';
-import { SwiperOptions } from 'swiper/types';
-
+const localServiceImages = [
+    "/assets/img/home6/service-1.jpg",
+    "/assets/img/home6/service-2.jpg",
+    "/assets/img/home6/service-3.jpg",
+    "/assets/img/home6/service-4.jpg",
+    "/assets/img/home6/service-5.jpg",
+    "/assets/img/home6/service-6.jpg",
+    "/assets/img/home6/service-7.jpg",
+];
 
 const HomeServiceSection: React.FC = () => {
     SwiperCore.use([Autoplay, EffectFade, Navigation, Pagination]);
     const { locale, field } = useLocale();
     const serviceText = getDictionary(locale).services;
-    const [services, setServices] = useState<Service[]>([]);
+    const [services, setServices] = useState<ServiceSummary[]>([]);
+    const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
     useEffect(() => {
-        fetch("https://jeel-energy.com/api/getAllServices", { headers: { Accept: "application/json" } })
-            .then((response) => response.ok ? response.json() : [])
-            .then((data: Service[]) => setServices(Array.isArray(data) ? data : []))
-            .catch(() => setServices([]));
+        const controller = new AbortController();
+
+        getAllServices(controller.signal)
+            .then((data) => {
+                setServices(data);
+                setStatus("ready");
+            })
+            .catch((error: unknown) => {
+                if (controller.signal.aborted) {
+                    return;
+                }
+
+                console.error("Failed to load services.", error);
+                setStatus("error");
+            });
+
+        return () => controller.abort();
     }, []);
+
     const settings: SwiperOptions = useMemo(() => {
         return {
             slidesPerView: "auto",
             speed: 1500,
             spaceBetween: 0,
             autoplay: {
-                delay: 2500, // Autoplay duration in milliseconds
+                delay: 2500,
                 disableOnInteraction: false,
             },
             navigation: {
@@ -50,30 +61,17 @@ const HomeServiceSection: React.FC = () => {
                 prevEl: ".service-slider-prev",
             },
             breakpoints: {
-                280: {
-                    slidesPerView: 1,
-                },
-                386: {
-                    slidesPerView: 1,
-                },
-                576: {
-                    slidesPerView: 1,
-                },
-                768: {
-                    slidesPerView: 2,
-                },
-                992: {
-                    slidesPerView: 3,
-                },
-                1200: {
-                    slidesPerView: 4,
-                },
-                1400: {
-                    slidesPerView: 4,
-                },
+                280: { slidesPerView: 1 },
+                386: { slidesPerView: 1 },
+                576: { slidesPerView: 1 },
+                768: { slidesPerView: 2 },
+                992: { slidesPerView: 3 },
+                1200: { slidesPerView: 4 },
+                1400: { slidesPerView: 4 },
             },
         };
     }, []);
+
     return (
         <div className="home6-service-section mb-0" id="scroll-services-section">
             <div className="container">
@@ -85,155 +83,79 @@ const HomeServiceSection: React.FC = () => {
                             <p>{serviceText.description}</p>
                         </div>
                     </div>
-
                 </div>
                 <div className="row mb-60">
                     <div className="col-lg-12">
-                        <Swiper key={locale} {...settings} dir={locale === "ar" ? "rtl" : "ltr"} className="swiper home6-service-slider">
-                            <div className="swiper-wrapper">
-                                <SwiperSlide className="swiper-slide" style={{ height: 'auto' }}>
-                                    <div className="service-card3" style={{ height: '100%' }}>
-                                        <div className="service-img " style={{ height: '200px', overflow: 'hidden' }}>
-                                            <Image width={200} height={200} src="/assets/img/home6/service-1.jpg" alt="" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-                                        </div>
-                                        <div className="service-content">
-                                            <h4><Link href={services[0] ? `/service/details?id=${services[0].id}` : "/service/details"}>{services[0] ? field(services[0].title_en, services[0].title_ar) : serviceText.drillingMachinesRental}</Link></h4>
-                                            <Link href={services[0] ? `/service/details?id=${services[0].id}` : "/service/details"} className="details-btn">
-                                                {serviceText.viewDetails}
-                                                <svg className="arrow" width={17} height={17} viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg">
-                                                    <g>
-                                                        <path d="M0.0841592 0H17.0002V3.16667L3.19805 17L0 13.8333L9.42583 4.5L0.0841592 4.58333V0Z" />
-                                                        <path d="M16.9997 16.9999V6.33325L12.4551 10.8333V16.9999H16.9997Z" />
-                                                    </g>
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                                <SwiperSlide className="swiper-slide" style={{ height: 'auto' }}>
-                                    <div className="service-card3" style={{ height: '100%' }}>
-                                        <div className="service-img" style={{ height: '200px', overflow: 'hidden' }}>
-                                            <Image width={200} height={200} src="/assets/img/home6/service-2.jpg" alt="" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-                                        </div>
-                                        <div className="service-content">
-                                            <h4><Link href={services[1] ? `/service/details?id=${services[1].id}` : "/service/details"}>{services[1] ? field(services[1].title_en, services[1].title_ar) : serviceText.manufacturingMachineShop}</Link></h4>
-                                            <Link href="/service/details" className="details-btn">{serviceText.viewDetails}
-                                                <svg className="arrow" width={17} height={17} viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg">
-                                                    <g>
-                                                        <path d="M0.0841592 0H17.0002V3.16667L3.19805 17L0 13.8333L9.42583 4.5L0.0841592 4.58333V0Z" />
-                                                        <path d="M16.9997 16.9999V6.33325L12.4551 10.8333V16.9999H16.9997Z" />
-                                                    </g>
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                                <SwiperSlide className="swiper-slide" style={{ height: 'auto' }}>
-                                    <div className="service-card3" style={{ height: '100%' }}>
-                                        <div className="service-img" style={{ height: '200px', overflow: 'hidden' }}>
-                                            <Image width={200} height={200} src="/assets/img/home6/service-3.jpg" alt="" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-                                        </div>
-                                        <div className="service-content">
-                                            <h4><Link href={services[2] ? `/service/details?id=${services[2].id}` : "/service/details"}>{services[2] ? field(services[2].title_en, services[2].title_ar) : serviceText.safetyEquipmentRigConsumables}</Link></h4>
-                                            <Link href="/service/details" className="details-btn">{serviceText.viewDetails}
-                                                <svg className="arrow" width={17} height={17} viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg">
-                                                    <g>
-                                                        <path d="M0.0841592 0H17.0002V3.16667L3.19805 17L0 13.8333L9.42583 4.5L0.0841592 4.58333V0Z" />
-                                                        <path d="M16.9997 16.9999V6.33325L12.4551 10.8333V16.9999H16.9997Z" />
-                                                    </g>
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                                <SwiperSlide className="swiper-slide" style={{ height: 'auto' }}>
-                                    <div className="service-card3" style={{ height: '100%' }}>
-                                        <div className="service-img" style={{ height: '200px', overflow: 'hidden' }}>
-                                            <Image width={200} height={200} src="/assets/img/home6/service-4.jpg" alt="" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-                                        </div>
-                                        <div className="service-content">
-                                            <h4><Link href={services[3] ? `/service/details?id=${services[3].id}` : "/service/details"}>{services[3] ? field(services[3].title_en, services[3].title_ar) : serviceText.customEngineeringSupport}</Link></h4>
-                                            <Link href="/service/details" className="details-btn">{serviceText.viewDetails}
-                                                <svg className="arrow" width={17} height={17} viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg">
-                                                    <g>
-                                                        <path d="M0.0841592 0H17.0002V3.16667L3.19805 17L0 13.8333L9.42583 4.5L0.0841592 4.58333V0Z" />
-                                                        <path d="M16.9997 16.9999V6.33325L12.4551 10.8333V16.9999H16.9997Z" />
-                                                    </g>
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                                <SwiperSlide className="swiper-slide" style={{ height: 'auto' }}>
-                                    <div className="service-card3" style={{ height: '100%' }}>
-                                        <div className="service-img" style={{ height: '200px', overflow: 'hidden' }}>
-                                            <Image width={200} height={200} src="/assets/img/home6/service-5.jpg" alt="" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-                                        </div>
-                                        <div className="service-content">
-                                            <h4><Link href={services[4] ? `/service/details?id=${services[4].id}` : "/service/details"}>{services[4] ? field(services[4].title_en, services[4].title_ar) : serviceText.precisionProcessServices}</Link></h4>
-                                            <Link href="/service/details" className="details-btn">{serviceText.viewDetails}
-                                                <svg className="arrow" width={17} height={17} viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg">
-                                                    <g>
-                                                        <path d="M0.0841592 0H17.0002V3.16667L3.19805 17L0 13.8333L9.42583 4.5L0.0841592 4.58333V0Z" />
-                                                        <path d="M16.9997 16.9999V6.33325L12.4551 10.8333V16.9999H16.9997Z" />
-                                                    </g>
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                                <SwiperSlide className="swiper-slide" style={{ height: 'auto' }}>
-                                    <div className="service-card3" style={{ height: '100%' }}>
-                                        <div className="service-img" style={{ height: '200px', overflow: 'hidden' }}>
-                                            <Image width={200} height={200} src="/assets/img/home6/service-6.jpg" alt="" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-                                        </div>
-                                        <div className="service-content">
-                                            <h4><Link href={services[5] ? `/service/details?id=${services[5].id}` : "/service/details"}>{services[5] ? field(services[5].title_en, services[5].title_ar) : serviceText.smartEngineeringSupport}</Link></h4>
-                                            <Link href="/service/details" className="details-btn">{serviceText.viewDetails}
-                                                <svg className="arrow" width={17} height={17} viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg">
-                                                    <g>
-                                                        <path d="M0.0841592 0H17.0002V3.16667L3.19805 17L0 13.8333L9.42583 4.5L0.0841592 4.58333V0Z" />
-                                                        <path d="M16.9997 16.9999V6.33325L12.4551 10.8333V16.9999H16.9997Z" />
-                                                    </g>
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                                <SwiperSlide className="swiper-slide" style={{ height: 'auto' }}>
-                                    <div className="service-card3" style={{ height: '100%' }}>
-                                        <div className="service-img" style={{ height: '200px', overflow: 'hidden' }}>
-                                            <Image width={200} height={200} src="/assets/img/home6/service-7.jpg" alt="" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-                                        </div>
-                                        <div className="service-content">
-                                            <h4><Link href="/service/details">{serviceText.customTechSolutions}</Link></h4>
-                                            <Link href="/service/details" className="details-btn">{serviceText.viewDetails}
-                                                <svg className="arrow" width={17} height={17} viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg">
-                                                    <g>
-                                                        <path d="M0.0841592 0H17.0002V3.16667L3.19805 17L0 13.8333L9.42583 4.5L0.0841592 4.58333V0Z" />
-                                                        <path d="M16.9997 16.9999V6.33325L12.4551 10.8333V16.9999H16.9997Z" />
-                                                    </g>
-                                                </svg>
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </SwiperSlide>
-                            </div>
-                        </Swiper>
+                        {status === "loading" && (
+                            <p className="service-api-status" role="status" style={{ color: "var(--white-color)", textAlign: "center" }}>
+                                {serviceText.loading}
+                            </p>
+                        )}
+                        {status === "error" && (
+                            <p className="service-api-status" role="alert" style={{ color: "var(--white-color)", textAlign: "center" }}>
+                                {serviceText.loadError}
+                            </p>
+                        )}
+                        {status === "ready" && services.length === 0 && (
+                            <p className="service-api-status" role="status" style={{ color: "var(--white-color)", textAlign: "center" }}>
+                                {serviceText.empty}
+                            </p>
+                        )}
+                        {status === "ready" && services.length > 0 && (
+                            <Swiper key={locale} {...settings} dir={locale === "ar" ? "rtl" : "ltr"} className="swiper home6-service-slider">
+                                <div className="swiper-wrapper">
+                                    {services.map((service, index) => {
+                                        const title = field(service.title_en, service.title_ar) || serviceText.defaultTitle;
+                                        const href = `/service/details?id=${service.id}`;
+                                        const image = service.file_name || localServiceImages[index % localServiceImages.length];
+
+                                        return (
+                                            <SwiperSlide key={service.id} className="swiper-slide" style={{ height: "auto" }}>
+                                                <div className="service-card3" style={{ height: "100%" }}>
+                                                    <div className="service-img" style={{ height: "200px", overflow: "hidden" }}>
+                                                        <Image
+                                                            width={200}
+                                                            height={200}
+                                                            src={image}
+                                                            alt={title}
+                                                            style={{ width: "100%", height: "200px", objectFit: "cover" }}
+                                                        />
+                                                    </div>
+                                                    <div className="service-content">
+                                                        <h4><Link href={href}>{title}</Link></h4>
+                                                        <Link href={href} className="details-btn">
+                                                            {serviceText.viewDetails}
+                                                            <svg className="arrow" width={17} height={17} viewBox="0 0 17 17" xmlns="http://www.w3.org/2000/svg">
+                                                                <g>
+                                                                    <path d="M0.0841592 0H17.0002V3.16667L3.19805 17L0 13.8333L9.42583 4.5L0.0841592 4.58333V0Z" />
+                                                                    <path d="M16.9997 16.9999V6.33325L12.4551 10.8333V16.9999H16.9997Z" />
+                                                                </g>
+                                                            </svg>
+                                                        </Link>
+                                                    </div>
+                                                </div>
+                                            </SwiperSlide>
+                                        );
+                                    })}
+                                </div>
+                            </Swiper>
+                        )}
                     </div>
                 </div>
-                <div className="col-lg-3 d-flex justify-content-between w-100">
-                    <div className="slider-btn-grp four white" style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
-                        <button type="button" aria-label={serviceText.previous} className="slider-btn service-slider-prev">
-                            <i className="bi bi-arrow-left" aria-hidden="true" />
-                        </button>
-                        <button type="button" aria-label={serviceText.next} className="slider-btn service-slider-next">
-                            <i className="bi bi-arrow-right" aria-hidden="true" />
-                        </button>
+                {status === "ready" && services.length > 0 && (
+                    <div className="col-lg-3 d-flex justify-content-between w-100">
+                        <div className="slider-btn-grp four white" style={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
+                            <button type="button" aria-label={serviceText.previous} className="slider-btn service-slider-prev">
+                                <i className="bi bi-arrow-left" aria-hidden="true" />
+                            </button>
+                            <button type="button" aria-label={serviceText.next} className="slider-btn service-slider-next">
+                                <i className="bi bi-arrow-right" aria-hidden="true" />
+                            </button>
+                        </div>
                     </div>
-                </div>
+                )}
                 <div className="btn-area d-flex justify-content-center bounce_up">
-                    <Link className="primary-btn6 white-bg" href="/blog">
+                    <Link className="primary-btn6 white-bg" href="/service">
                         {serviceText.viewAll}
                         <svg width={28} height={28} viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
                             <g>
@@ -243,13 +165,9 @@ const HomeServiceSection: React.FC = () => {
                         </svg>
                     </Link>
                 </div>
-
-
             </div>
         </div>
+    );
+};
 
-
-    )
-}
-
-export default HomeServiceSection
+export default HomeServiceSection;

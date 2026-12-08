@@ -8,6 +8,9 @@ import "../../public/assets/css/style.css";
 import { alexandria, dmsans, manrope } from "../fonts/font";
 import ClientRoot from "@/components/ClientRoot";
 import { LocaleProvider } from "@/contexts/LocaleContext";
+import Contacts from "@/components/common/Contacts";
+import Header6 from "@/components/header/Header6";
+import Footer6 from "@/components/footer/Footer6";
 
 export const metadata: Metadata = {
   title: "Jeel Energy",
@@ -27,9 +30,13 @@ export default function RootLayout({
     <html className={`tt-magic-cursor ${dmsans.variable} ${manrope.variable} ${alexandria.variable}`} lang="en">
       <body>
         <LocaleProvider>
-          <ClientRoot>
-            {children}
-          </ClientRoot>
+          <Contacts>
+            <ClientRoot>
+              <Header6 />
+              {children}
+              <Footer6 />
+            </ClientRoot>
+          </Contacts>
         </LocaleProvider>
       </body>
     </html>

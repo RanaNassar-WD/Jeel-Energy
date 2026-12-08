@@ -4,26 +4,73 @@ import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 import { useLocale } from '@/contexts/LocaleContext'
 import { getDictionary } from "../../../public/locales/dictionaries";
+import { getAllArticles, type Article } from "@/services/article-api";
 
-interface Article {
-    id: number;
-    title_en: string | null;
-    title_ar: string | null;
-    description_en: string | null;
-    description_ar: string | null;
-    file_name: string | null;
+interface ArticleCardProps {
+    article: Article;
+    index: number;
+    date: string;
+    readMore: string;
+    field: (english: string | null | undefined, arabic: string | null | undefined) => string;
+}
+
+function ArticleCard({ article, index, date, readMore, field }: ArticleCardProps) {
+    const href = `/blog/details?id=${article.id}`;
+    const title = field(article.title_en, article.title_ar);
+    const description = field(article.description_en, article.description_ar);
+
+    return (
+        <div className={`blog-card2 three magnetic-item${index === 0 ? " mb-40" : ""}`}>
+            <div className="blog-img">
+                <Image
+                    width={640}
+                    height={510}
+                    src={article.file_name || `/assets/img/home6/article-${index + 1}.jpg`}
+                    alt={title}
+                />
+            </div>
+            <div className="blog-content-wrap">
+                <Link href="/blog" className="blog-date">{date}</Link>
+                <div className="blog-content">
+                    <h4><Link href={href}>{title}</Link></h4>
+                    {description && <p>{description}</p>}
+                    <Link href={href} className="details-btn">
+                        <span>{readMore}</span>
+                        <svg width={15} height={15} viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.23289 0.232893L14.3941 7.39408L13.0535 8.73466L1.35437 8.74787L1.34109 6.05345L9.28256 6.0926L5.29259 2.17319L7.23289 0.232893Z" />
+                            <path d="M7.19833 14.5909L11.7139 10.0753L7.88502 10.0564L5.27443 12.667L7.19833 14.5909Z" />
+                        </svg>
+                    </Link>
+                </div>
+            </div>
+        </div>
+    );
 }
 
 const HomeBlogSection: React.FC = () => {
     const { locale, field } = useLocale();
     const blogText = getDictionary(locale).blog;
     const [articles, setArticles] = useState<Article[]>([]);
+    const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
     useEffect(() => {
-        fetch("https://jeel-energy.com/api/getAllArticles", { headers: { Accept: "application/json" } })
-            .then((response) => response.ok ? response.json() : [])
-            .then((data: Article[]) => setArticles(Array.isArray(data) ? data : []))
-            .catch(() => setArticles([]));
+        const controller = new AbortController();
+
+        getAllArticles(controller.signal)
+            .then((data) => {
+                setArticles(data.slice(0, 2));
+                setStatus("ready");
+            })
+            .catch((error: unknown) => {
+                if (controller.signal.aborted) {
+                    return;
+                }
+
+                console.error("Failed to load articles.", error);
+                setStatus("error");
+            });
+
+        return () => controller.abort();
     }, []);
     return (
         <div className="home6-blog-section mb-120" id="scroll-articles-section">
@@ -46,42 +93,27 @@ const HomeBlogSection: React.FC = () => {
                         </div>
                     </div>
                     <div className="col-lg-6">
-                        <div className="blog-card2 three magnetic-item mb-40">
-                            <div className="blog-img">
-                                <Image width={640} height={510} src="/assets/img/home6/article-1.jpg" alt="" />
-                            </div>
-                            <div className="blog-content-wrap">
-                                <Link href="/blog" className="blog-date">{blogText.articleOneDate}</Link>
-                                <div className="blog-content">
-                                    <h4><Link href={articles[0] ? `/blog/details?id=${articles[0].id}` : "/blog/details"}>{articles[0] ? field(articles[0].title_en, articles[0].title_ar) : blogText.articleOneFallback}</Link></h4>
-                                    <Link href="/blog/details" className="details-btn">
-                                        <span>{blogText.readMore}</span>
-                                        <svg width={15} height={15} viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M7.23289 0.232893L14.3941 7.39408L13.0535 8.73466L1.35437 8.74787L1.34109 6.05345L9.28256 6.0926L5.29259 2.17319L7.23289 0.232893Z" />
-                                            <path d="M7.19833 14.5909L11.7139 10.0753L7.88502 10.0564L5.27443 12.667L7.19833 14.5909Z" />
-                                        </svg>
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="blog-card2 three magnetic-item">
-                            <div className="blog-img">
-                                <Image width={640} height={510} src="/assets/img/home6/article-2.jpg" alt="" />
-                            </div>
-                            <div className="blog-content-wrap">
-                                <Link href="/blog" className="blog-date">{blogText.articleTwoDate}</Link>
-                                <div className="blog-content">
-                                    <h4><Link href={articles[1] ? `/blog/details?id=${articles[1].id}` : "/blog/details"}>{articles[1] ? field(articles[1].title_en, articles[1].title_ar) : blogText.articleTwoFallback}</Link></h4>
-                                    <Link href="/blog/details" className="details-btn">
-                                        <span>{blogText.readMore}</span>
-                                        <svg width={15} height={15} viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M7.23289 0.232893L14.3941 7.39408L13.0535 8.73466L1.35437 8.74787L1.34109 6.05345L9.28256 6.0926L5.29259 2.17319L7.23289 0.232893Z" />
-                                            <path d="M7.19833 14.5909L11.7139 10.0753L7.88502 10.0564L5.27443 12.667L7.19833 14.5909Z" />
-                                        </svg>
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
+                        {status === "loading" && <p role="status">{blogText.loading}</p>}
+                        {status === "error" && <p role="alert">{blogText.loadError}</p>}
+                        {status === "ready" && articles.length === 0 && <p role="status">{blogText.empty}</p>}
+                        {status === "ready" && articles[0] && (
+                            <ArticleCard
+                                article={articles[0]}
+                                index={0}
+                                date={blogText.articleOneDate}
+                                readMore={blogText.readMore}
+                                field={field}
+                            />
+                        )}
+                        {status === "ready" && articles[1] && (
+                            <ArticleCard
+                                article={articles[1]}
+                                index={1}
+                                date={blogText.articleTwoDate}
+                                readMore={blogText.readMore}
+                                field={field}
+                            />
+                        )}
                     </div>
                 </div>
             </div>
