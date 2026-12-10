@@ -1,78 +1,15 @@
-"use client"
 import Link from 'next/link'
-import React, { useRef } from 'react'
+import type { FC } from 'react'
 import Counter from '../common/Counter'
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
-import { useLocale } from '@/contexts/LocaleContext'
+import { getLocalizedField, type Locale } from '@/utils/locale'
 import { getDictionary } from "../../../public/locales/dictionaries";
-import { getApiUrl } from "@/services/api-url";
+import type { AboutContent } from "@/services/about-api";
 
-interface AboutContent {
-    about_en: string | null;
-    about_ar: string | null;
-    logo: string | null;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-    return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function isNullableString(value: unknown): value is string | null {
-    return value === null || typeof value === "string";
-}
-
-function isAboutContent(value: unknown): value is AboutContent {
-    return (
-        isRecord(value) &&
-        isNullableString(value.about_en) &&
-        isNullableString(value.about_ar) &&
-        isNullableString(value.logo)
-    );
-}
-
-const HomeAboutSection: React.FC = () => {
-    const counterRef = useRef(null);
-    const { locale } = useLocale();
+const HomeAboutSection: FC<{ about: AboutContent | null; locale: Locale }> = ({ about, locale }) => {
     const aboutText = getDictionary(locale).about;
-    const [about, setAbout] = useState<AboutContent | null>(null);
 
-    useEffect(() => {
-        const controller = new AbortController();
-
-        async function loadAbout() {
-            try {
-                const response = await fetch(getApiUrl("/about-us"), {
-                    headers: { Accept: "application/json" },
-                    cache: "no-store",
-                    signal: controller.signal,
-                });
-                if (!response.ok) {
-                    throw new Error(`About API request failed with status ${response.status}.`);
-                }
-
-                const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
-                if (!contentType.includes("application/json")) {
-                    throw new Error("About API returned a non-JSON response.");
-                }
-
-                const data: unknown = await response.json();
-                if (data !== null && !isAboutContent(data)) {
-                    throw new Error("About API returned an invalid response.");
-                }
-                setAbout(data);
-            } catch (error) {
-                if (!controller.signal.aborted) {
-                    console.error("Unable to load about content.", error);
-                }
-            }
-        }
-
-        void loadAbout();
-        return () => controller.abort();
-    }, []);
-
-    const description = locale === "ar" ? about?.about_ar : about?.about_en;
+    const description = getLocalizedField(locale, about?.about_en, about?.about_ar);
 
     return (
         <div className="home6-about-section mb-120" id="scroll-section">
@@ -83,14 +20,13 @@ const HomeAboutSection: React.FC = () => {
                             <div className="section-title five">
                                 <span>{aboutText.header}</span>
                                 <h2>{aboutText.title}</h2>
-                                <p style={{ whiteSpace: "pre-line" }}>{description ?? ""}</p>
+                                <p style={{ whiteSpace: "pre-line" }}>{description}</p>
                             </div>
                             <div className="experience-area">
                                 <Counter
                                     start={0}
                                     end={15}
                                     speed={15}
-                                    ref={counterRef}
                                     as="h2"
                                     className={`counter ${locale === "ar" ? "ar-experience-counter" : ""}`}
                                 />
@@ -136,7 +72,6 @@ const HomeAboutSection: React.FC = () => {
                                                 start={0}
                                                 end={5}
                                                 speed={45}
-                                                ref={counterRef}
                                                 as="h2"
                                                 className="counter"
                                             />
@@ -152,7 +87,6 @@ const HomeAboutSection: React.FC = () => {
                                                 start={0}
                                                 end={15}
                                                 speed={15}
-                                                ref={counterRef}
                                                 as="h2"
                                                 className="counter"
                                             />
@@ -167,7 +101,6 @@ const HomeAboutSection: React.FC = () => {
                                                 start={0}
                                                 end={100}
                                                 speed={45}
-                                                ref={counterRef}
                                                 as="h2"
                                                 className="counter"
                                             />

@@ -1,39 +1,31 @@
 "use client"
-import React, { useEffect, useReducer } from "react";
+import React, { useEffect, useReducer, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useLocale } from "@/contexts/LocaleContext";
 import { getDictionary } from "../../../public/locales/dictionaries";
-import { getSocialHref, SOCIAL_PLATFORMS, useContacts } from "@/components/common/Contacts";
+import { getSocialHref, SOCIAL_PLATFORMS, type ContactDetails } from "@/components/common/Contacts";
+import type { ServiceSummary } from "@/services/service-api";
+
+const SERVICE_PAGE_SIZE = 5;
+type ServicesStatus = "loading" | "ready" | "error";
 
 interface State {
     activeMenu: string;
-    activeSubMenu: string;
     isSidebarOpen: boolean;
-    isLeftSidebarOpen: boolean;
     isRightSidebar: boolean;
-    isLang: boolean;
-    scrollY: number;
 }
 
 type Action =
     | { type: "TOGGLE_MENU"; menu: string }
-    | { type: "TOGGLE_SUB_MENU"; subMenu: string }
     | { type: "TOGGLE_SIDEBAR" }
-    | { type: "setScrollY"; payload: number }
-    | { type: "TOGGLE_LEFT_SIDEBAR" }
-    | { type: "TOGGLE_LANG" }
     | { type: "TOGGLE_RIGHTSIDEBAR" };
 
 const initialState: State = {
     activeMenu: "",
-    activeSubMenu: "",
     isSidebarOpen: false,
-    isLeftSidebarOpen: false,
     isRightSidebar: false,
-    isLang: false,
-    scrollY: 0,
 };
 
 function reducer(state: State, action: Action): State {
@@ -42,21 +34,9 @@ function reducer(state: State, action: Action): State {
             return {
                 ...state,
                 activeMenu: state.activeMenu === action.menu ? "" : action.menu,
-                activeSubMenu: state.activeMenu === action.menu ? state.activeSubMenu : "",
-            };
-        case "TOGGLE_SUB_MENU":
-            return {
-                ...state,
-                activeSubMenu: state.activeSubMenu === action.subMenu ? "" : action.subMenu,
             };
         case "TOGGLE_SIDEBAR":
             return { ...state, isSidebarOpen: !state.isSidebarOpen };
-        case "setScrollY":
-            return { ...state, scrollY: action.payload };
-        case "TOGGLE_LEFT_SIDEBAR":
-            return { ...state, isLeftSidebarOpen: !state.isLeftSidebarOpen };
-        case "TOGGLE_LANG":
-            return { ...state, isLang: !state.isLang };
         case "TOGGLE_RIGHTSIDEBAR":
             return { ...state, isRightSidebar: !state.isRightSidebar };
         default:
@@ -64,12 +44,23 @@ function reducer(state: State, action: Action): State {
     }
 }
 
-const Header6: React.FC = () => {
+const Header6: React.FC<{
+    contacts: ContactDetails;
+    services: ServiceSummary[];
+    servicesStatus: ServicesStatus;
+}> = ({ contacts, services, servicesStatus }) => {
     const [state, dispatch] = useReducer(reducer, initialState);
+    const [isSticky, setIsSticky] = useState(false);
+    const isStickyRef = useRef(false);
     const pathname = usePathname();
-    const { locale, setLocale } = useLocale();
-    const headerText = getDictionary(locale).header;
-    const contacts = useContacts();
+    const { locale, setLocale, field } = useLocale();
+    const dictionary = getDictionary(locale);
+    const headerText = dictionary.header;
+    const serviceText = dictionary.services;
+    const [visibleServicesCount, setVisibleServicesCount] = useState(SERVICE_PAGE_SIZE);
+    const servicesListRef = useRef<HTMLUListElement>(null);
+    const lastVisibleServiceRef = useRef<HTMLLIElement>(null);
+    const isLoadingMoreServicesRef = useRef(false);
     const email = contacts.email ?? "";
     const phoneNumbers = [contacts.first_phone_number, contacts.second_phone_number]
         .filter((phone): phone is string => Boolean(phone?.trim()));
@@ -79,12 +70,39 @@ const Header6: React.FC = () => {
         return href ? [{ ...platform, href }] : [];
     });
 
-    const handleScroll = () => {
-        dispatch({ type: "setScrollY", payload: window.scrollY });
-    };
+    useEffect(() => {
+        if (servicesStatus !== "ready" || visibleServicesCount >= services.length) {
+            return;
+        }
+
+        const list = servicesListRef.current;
+        const lastVisibleService = lastVisibleServiceRef.current;
+        if (!list || !lastVisibleService) {
+            return;
+        }
+
+        isLoadingMoreServicesRef.current = false;
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting && !isLoadingMoreServicesRef.current) {
+                isLoadingMoreServicesRef.current = true;
+                setVisibleServicesCount((count) => Math.min(count + SERVICE_PAGE_SIZE, services.length));
+            }
+        }, { root: list, rootMargin: "0px 0px 24px" });
+
+        observer.observe(lastVisibleService);
+        return () => observer.disconnect();
+    }, [services.length, servicesStatus, visibleServicesCount]);
 
     useEffect(() => {
-        window.addEventListener("scroll", handleScroll);
+        const handleScroll = () => {
+            const nextIsSticky = window.scrollY > 20;
+            if (isStickyRef.current !== nextIsSticky) {
+                isStickyRef.current = nextIsSticky;
+                setIsSticky(nextIsSticky);
+            }
+        };
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
@@ -97,18 +115,13 @@ const Header6: React.FC = () => {
 
     const toggleSidebar = () => {
         dispatch({ type: "TOGGLE_MENU", menu: "" });
-        dispatch({ type: "TOGGLE_SUB_MENU", subMenu: "" });
         dispatch({ type: "TOGGLE_SIDEBAR" });
     };
 
+    const visibleServices = services.slice(0, visibleServicesCount);
+
     const homePaths = ["/", "/industry", "/oil-gas", "/metal-industry", "/textile", "/engineering"];
     const isHomeActive = homePaths.some((path) => (path === "/" ? pathname === "/" : pathname.startsWith(path)));
-
-    const serviceRoutesPath = ["/service", "/service/style2", "/service/style3", "/service/style4", "/service/details"];
-    const isServiceActive = serviceRoutesPath.some((path) => pathname.startsWith(path));
-
-    const projectPaths = ["/project", "project/metro", "/project/horizontal", "/project/infoflow", "/project/text-down", "/project/single-slider", "/project/details"];
-    const isProjectPathActive = projectPaths.some((path) => pathname.startsWith(path));
 
 
     return (
@@ -217,7 +230,7 @@ const Header6: React.FC = () => {
                     </div>
                 </div>
             </div>
-            <div className={`header-topbar-wrap header-area ${state.scrollY > 20 ? "sticky" : ""}`}>
+            <div className={`header-topbar-wrap header-area ${isSticky ? "sticky" : ""}`}>
                 <div className="topbar-area d-lg-block d-none">
                     <div className="container-fluid d-flex flex-nowrap align-items-center justify-content-between">
                         <div className="contact-area">
@@ -286,11 +299,34 @@ const Header6: React.FC = () => {
                                         </svg>
                                     </Link>
                                     <i onClick={() => toggleMenu("Services")} className={`bi bi-${state.activeMenu === "Services" ? "dash" : "plus"} dropdown-icon`} />
-                                    <ul className={`sub-menu ${state.activeMenu === "Services" ? "d-block" : "none"}`}>
-                                        <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 01</span></Link></li>
-                                        <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 02</span></Link></li>
-                                        <li className={pathname === "/service/details" ? "active" : ""}><Link href="/service/details"><span>Services Style 03</span></Link></li>
+                                    <ul
+                                        className={`sub-menu ${state.activeMenu === "Services" ? "d-block" : "none"}`}
+                                        ref={servicesListRef}
+                                        aria-busy={servicesStatus === "loading"}
+                                        style={{ maxHeight: "280px", overflowY: "auto" }}
+                                    >
+                                        {servicesStatus === "loading" && (
+                                            <li role="status"><span>{serviceText.loading}</span></li>
+                                        )}
+                                        {servicesStatus === "error" && (
+                                            <li role="alert"><span>{serviceText.loadError}</span></li>
+                                        )}
+                                        {servicesStatus === "ready" && services.length === 0 && (
+                                            <li role="status"><span>{serviceText.empty}</span></li>
+                                        )}
+                                        {visibleServices.map((service, index) => {
+                                            const title = field(service.title_en, service.title_ar) || serviceText.defaultTitle;
+                                            const href = `/service/details?id=${service.id}`;
 
+                                            return (
+                                                <li
+                                                    key={service.id}
+                                                    ref={index === visibleServices.length - 1 ? lastVisibleServiceRef : null}
+                                                >
+                                                    <Link href={href}><span>{title}</span></Link>
+                                                </li>
+                                            );
+                                        })}
                                     </ul>
                                 </li>
                                 <li><Link href="/#scroll-section">{headerText.about}</Link></li>

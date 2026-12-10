@@ -1,5 +1,3 @@
-"use client";
-
 const handleAnimation = (): void => {
     const gsap = window.gsap;
     const SplitText = window.SplitText;

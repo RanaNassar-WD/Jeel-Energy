@@ -21,14 +21,14 @@ const useMagneticHover = (): void => {
       });
     };
 
-    const handleMouseEnter = (_event: MouseEvent) => {
+    const handleMouseEnter = () => {
       const item = document.querySelector<HTMLElement>(".magnetic-item");
       if (item) {
         item.style.transition = "0.3s ease";
       }
     };
 
-    const handleMouseLeave = (_event: MouseEvent) => {
+    const handleMouseLeave = () => {
       const item = document.querySelector<HTMLElement>(".magnetic-item");
       if (item) {
         item.style.transform = "translate3d(0, 0, 0)";

@@ -6,11 +6,15 @@ import "../../public/assets/css/animate.min.css";
 import "../../public/assets/css/swiper-bundle.min.css";
 import "../../public/assets/css/style.css";
 import { alexandria, dmsans, manrope } from "../fonts/font";
+import { Suspense } from "react";
+import { cookies } from "next/headers";
 import ClientRoot from "@/components/ClientRoot";
 import { LocaleProvider } from "@/contexts/LocaleContext";
-import Contacts from "@/components/common/Contacts";
+import { LOCALE_COOKIE_NAME } from "@/utils/locale";
 import Header6 from "@/components/header/Header6";
 import Footer6 from "@/components/footer/Footer6";
+import SiteChrome from "@/components/SiteChrome";
+import { EMPTY_CONTACTS } from "@/services/contact-api";
 
 export const metadata: Metadata = {
   title: "Jeel Energy",
@@ -21,22 +25,30 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const savedLocale = (await cookies()).get(LOCALE_COOKIE_NAME)?.value;
+  const hasLocaleCookie = savedLocale === "en" || savedLocale === "ar";
+  const locale = savedLocale === "ar" ? "ar" : "en";
+
   return (
-    <html className={`tt-magic-cursor ${dmsans.variable} ${manrope.variable} ${alexandria.variable}`} lang="en">
+    <html className={`tt-magic-cursor ${dmsans.variable} ${manrope.variable} ${alexandria.variable}`} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body>
-        <LocaleProvider>
-          <Contacts>
-            <ClientRoot>
-              <Header6 />
-              {children}
-              <Footer6 />
-            </ClientRoot>
-          </Contacts>
+        <LocaleProvider initialLocale={locale} hasLocaleCookie={hasLocaleCookie}>
+          <ClientRoot>
+            <Suspense fallback={
+              <>
+                <Header6 contacts={EMPTY_CONTACTS} services={[]} servicesStatus="loading" />
+                {children}
+                <Footer6 contacts={EMPTY_CONTACTS} locale={locale} />
+              </>
+            }>
+              <SiteChrome>{children}</SiteChrome>
+            </Suspense>
+          </ClientRoot>
         </LocaleProvider>
       </body>
     </html>

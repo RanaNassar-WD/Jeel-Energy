@@ -1,23 +1,22 @@
-"use client"
 import Image from 'next/image'
 import Link from 'next/link'
-import React, { useEffect, useState } from 'react'
-import { useLocale } from '@/contexts/LocaleContext'
+import type { FC } from 'react'
 import { getDictionary } from "../../../public/locales/dictionaries";
-import { getAllArticles, type Article } from "@/services/article-api";
+import type { Article } from "@/services/article-api";
+import { getLocalizedField, type Locale } from "@/utils/locale";
 
 interface ArticleCardProps {
     article: Article;
     index: number;
     date: string;
     readMore: string;
-    field: (english: string | null | undefined, arabic: string | null | undefined) => string;
+    locale: Locale;
 }
 
-function ArticleCard({ article, index, date, readMore, field }: ArticleCardProps) {
+function ArticleCard({ article, index, date, readMore, locale }: ArticleCardProps) {
     const href = `/blog/details?id=${article.id}`;
-    const title = field(article.title_en, article.title_ar);
-    const description = field(article.description_en, article.description_ar);
+    const title = getLocalizedField(locale, article.title_en, article.title_ar);
+    const description = getLocalizedField(locale, article.description_en, article.description_ar);
 
     return (
         <div className={`blog-card2 three magnetic-item${index === 0 ? " mb-40" : ""}`}>
@@ -47,31 +46,12 @@ function ArticleCard({ article, index, date, readMore, field }: ArticleCardProps
     );
 }
 
-const HomeBlogSection: React.FC = () => {
-    const { locale, field } = useLocale();
+const HomeBlogSection: FC<{
+    articles: Article[];
+    status: "loading" | "ready" | "error";
+    locale: Locale;
+}> = ({ articles, status, locale }) => {
     const blogText = getDictionary(locale).blog;
-    const [articles, setArticles] = useState<Article[]>([]);
-    const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        getAllArticles(controller.signal)
-            .then((data) => {
-                setArticles(data.slice(0, 2));
-                setStatus("ready");
-            })
-            .catch((error: unknown) => {
-                if (controller.signal.aborted) {
-                    return;
-                }
-
-                console.error("Failed to load articles.", error);
-                setStatus("error");
-            });
-
-        return () => controller.abort();
-    }, []);
     return (
         <div className="home6-blog-section mb-120" id="scroll-articles-section">
             <div className="container">
@@ -102,7 +82,7 @@ const HomeBlogSection: React.FC = () => {
                                 index={0}
                                 date={blogText.articleOneDate}
                                 readMore={blogText.readMore}
-                                field={field}
+                                locale={locale}
                             />
                         )}
                         {status === "ready" && articles[1] && (
@@ -111,7 +91,7 @@ const HomeBlogSection: React.FC = () => {
                                 index={1}
                                 date={blogText.articleTwoDate}
                                 readMore={blogText.readMore}
-                                field={field}
+                                locale={locale}
                             />
                         )}
                     </div>

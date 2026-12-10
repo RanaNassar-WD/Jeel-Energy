@@ -1,5 +1,4 @@
 
-"use client"
 import { useEffect } from "react";
 
 export function useCircularTextByClass(className: string, enabled: boolean = true, degreeStep: number = 13) {

@@ -24,7 +24,7 @@ export default function useInViewCounter(
     observer.observe(ref.current);
 
     return () => {
-      if (ref.current) observer.unobserve(ref.current);
+      observer.disconnect();
     };
   }, [ref, hasStarted]);
 

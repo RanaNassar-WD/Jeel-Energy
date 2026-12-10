@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore, { Autoplay, EffectFade, Navigation, Pagination } from "swiper";
 import type { SwiperOptions } from "swiper/types";
 import { useLocale } from "@/contexts/LocaleContext";
 import { getDictionary } from "../../../public/locales/dictionaries";
-import { getAllServices, type ServiceSummary } from "@/services/service-api";
+import type { ServiceSummary } from "@/services/service-api";
 
 const localServiceImages = [
     "/assets/img/home6/service-1.jpg",
@@ -20,32 +20,13 @@ const localServiceImages = [
     "/assets/img/home6/service-7.jpg",
 ];
 
-const HomeServiceSection: React.FC = () => {
+const HomeServiceSection: React.FC<{
+    services: ServiceSummary[];
+    status: "loading" | "ready" | "error";
+}> = ({ services, status }) => {
     SwiperCore.use([Autoplay, EffectFade, Navigation, Pagination]);
     const { locale, field } = useLocale();
     const serviceText = getDictionary(locale).services;
-    const [services, setServices] = useState<ServiceSummary[]>([]);
-    const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        getAllServices(controller.signal)
-            .then((data) => {
-                setServices(data);
-                setStatus("ready");
-            })
-            .catch((error: unknown) => {
-                if (controller.signal.aborted) {
-                    return;
-                }
-
-                console.error("Failed to load services.", error);
-                setStatus("error");
-            });
-
-        return () => controller.abort();
-    }, []);
 
     const settings: SwiperOptions = useMemo(() => {
         return {

@@ -1,15 +1,12 @@
-"use client"
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
-import { useLocale } from '@/contexts/LocaleContext'
+import { Fragment } from 'react'
 import { getDictionary } from "../../../public/locales/dictionaries";
-import { getSocialHref, SOCIAL_PLATFORMS, useContacts } from "@/components/common/Contacts";
+import { getSocialHref, SOCIAL_PLATFORMS, type ContactDetails } from "@/components/common/Contacts";
+import type { Locale } from "@/utils/locale";
 
-const Footer6 = () => {
-    const { locale } = useLocale();
+const Footer6 = ({ contacts, locale }: { contacts: ContactDetails; locale: Locale }) => {
     const footerText = getDictionary(locale).footer;
-    const contacts = useContacts();
     const email = contacts.email ?? "";
     const phoneNumbers = [contacts.first_phone_number, contacts.second_phone_number]
         .filter((phone): phone is string => Boolean(phone?.trim()));
@@ -34,7 +31,7 @@ const Footer6 = () => {
                                         <div className="menu-container">
                                             <ul className="widget-list">
                                                 <li>
-                                                    <Link href="/about">
+                                                    <Link href="/#scroll-section">
                                                         {footerText.aboutUs}
                                                         <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
@@ -43,7 +40,7 @@ const Footer6 = () => {
                                                     </Link>
                                                 </li>
                                                 <li>
-                                                    <Link href="/about">
+                                                    <Link href="/#scroll-contact-section">
                                                         {footerText.contactUs}
                                                         <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
                                                             <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
@@ -52,15 +49,7 @@ const Footer6 = () => {
                                                     </Link>
                                                 </li>
 
-                                                <li>
-                                                    <Link href="/project">
-                                                        {footerText.ourProject}
-                                                        <svg width={9} height={9} viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
-                                                            <path d="M0.0445549 0H9.00008V1.67647L1.69308 9L0 7.32353L4.99014 2.38235L0.0445549 2.42647V0Z" />
-                                                            <path d="M9.0002 8.9996V3.35254L6.59424 5.73489V8.9996H9.0002Z" />
-                                                        </svg>
-                                                    </Link>
-                                                </li>
+
                                                 <li>
                                                     <Link href="/blog">
                                                         {footerText.blogAndArticle}
@@ -128,10 +117,10 @@ const Footer6 = () => {
                                                     <span>{footerText.callAnyTime}</span>
                                                     <h6>
                                                         {phoneNumbers.map((phone, index) => (
-                                                            <React.Fragment key={`${phone}-${index}`}>
+                                                            <Fragment key={`${phone}-${index}`}>
                                                                 <a href={`tel:${phone}`}>{phone}</a>
                                                                 {index < phoneNumbers.length - 1 ? " / " : ""}
-                                                            </React.Fragment>
+                                                            </Fragment>
                                                         ))}
                                                     </h6>
                                                 </div>
