@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import { useLocale } from "@/contexts/LocaleContext";
-import { getDictionary } from "../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 import type { ServiceSummary } from "@/services/service-api";
 
 const SERVICES_PER_PAGE = 9;

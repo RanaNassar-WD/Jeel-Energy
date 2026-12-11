@@ -11,8 +11,8 @@ import { cookies } from "next/headers";
 import ClientRoot from "@/components/ClientRoot";
 import { LocaleProvider } from "@/contexts/LocaleContext";
 import { LOCALE_COOKIE_NAME } from "@/utils/locale";
-import Header6 from "@/components/header/Header6";
-import Footer6 from "@/components/footer/Footer6";
+import Header from "@/components/header/Header";
+import Footer from "@/components/footer/Footer";
 import SiteChrome from "@/components/SiteChrome";
 import { EMPTY_CONTACTS } from "@/services/contact-api";
 
@@ -41,9 +41,9 @@ export default async function RootLayout({
           <ClientRoot>
             <Suspense fallback={
               <>
-                <Header6 contacts={EMPTY_CONTACTS} services={[]} servicesStatus="loading" />
+                <Header contacts={EMPTY_CONTACTS} services={[]} servicesStatus="loading" />
                 {children}
-                <Footer6 contacts={EMPTY_CONTACTS} locale={locale} />
+                <Footer contacts={EMPTY_CONTACTS} locale={locale} />
               </>
             }>
               <SiteChrome>{children}</SiteChrome>

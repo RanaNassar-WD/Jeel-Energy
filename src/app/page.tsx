@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import EngineeringBannerSection from "@/components/engineering--homepage/EngineeringBannerSection";
-import HomeAboutSection from "@/components/engineering--homepage/HomeAboutSection";
-import HomeBlogSection from "@/components/engineering--homepage/HomeBlogSection";
-import HomeContactSection from "@/components/engineering--homepage/HomeContactSection";
-import HomeServiceSection from "@/components/engineering--homepage/HomeServiceSection";
-import HomeVideoSection from "@/components/engineering--homepage/HomeVideoSection";
+import EngineeringBannerSection from "@/components/home/EngineeringBannerSection";
+import HomeAboutSection from "@/components/home/HomeAboutSection";
+import HomeBlogSection from "@/components/home/HomeBlogSection";
+import HomeContactSection from "@/components/home/HomeContactSection";
+import HomeServiceSection from "@/components/home/HomeServiceSection";
+import HomeVideoSection from "@/components/home/HomeVideoSection";
 import { getAboutContent } from "@/services/about-api";
 import type { AboutContent } from "@/services/about-api";
 import { getAllArticles, type Article } from "@/services/article-api";

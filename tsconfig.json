@@ -39,8 +39,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "src/utils/handleAnimation.tsx",
-    "src/utils/ScrollCircleProgess.tsx",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [

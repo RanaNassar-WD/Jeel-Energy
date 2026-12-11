@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { getDictionary } from "../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 import { getApiUrl } from "@/services/api-url";
 
 const CONTACT_FIELDS = ["fullName", "email", "phone", "subject", "message"] as const;

@@ -7,7 +7,7 @@ import React, {
   forwardRef,
   RefObject,
 } from "react";
-import useInViewCounter from "@/customHooks/useInViewCounter";
+import useInViewCounter from "@/hooks/useInViewCounter";
 
 interface CounterProps extends HTMLAttributes<HTMLElement> {
   start: number;

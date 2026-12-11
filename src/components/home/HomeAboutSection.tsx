@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import Counter from '../common/Counter'
 import Image from 'next/image'
 import { getLocalizedField, type Locale } from '@/utils/locale'
-import { getDictionary } from "../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 import type { AboutContent } from "@/services/about-api";
 
 const HomeAboutSection: FC<{ about: AboutContent | null; locale: Locale }> = ({ about, locale }) => {

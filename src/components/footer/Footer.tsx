@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Fragment } from 'react'
-import { getDictionary } from "../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 import { getSocialHref, SOCIAL_PLATFORMS, type ContactDetails } from "@/components/common/Contacts";
 import type { Locale } from "@/utils/locale";
 
-const Footer6 = ({ contacts, locale }: { contacts: ContactDetails; locale: Locale }) => {
+const Footer = ({ contacts, locale }: { contacts: ContactDetails; locale: Locale }) => {
     const footerText = getDictionary(locale).footer;
     const email = contacts.email ?? "";
     const phoneNumbers = [contacts.first_phone_number, contacts.second_phone_number]
@@ -179,4 +179,4 @@ const Footer6 = ({ contacts, locale }: { contacts: ContactDetails; locale: Local
     )
 }
 
-export default Footer6
+export default Footer

@@ -1,7 +1,7 @@
 "use client"
 import Image from 'next/image'
 import { useLocale } from '@/contexts/LocaleContext'
-import { getDictionary } from "../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 import { useContactForm } from "@/hooks/useContactForm";
 
 const HomeContactSection = () => {

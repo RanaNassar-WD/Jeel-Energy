@@ -1,8 +1,8 @@
 "use client";
-import { useCircularTextByClass } from "@/customHooks/useCircularTextByClass";
+import { useCircularTextByClass } from "@/hooks/useCircularTextByClass";
 import React, { useEffect } from "react";
 import { useLocale } from "@/contexts/LocaleContext";
-import { getDictionary } from "../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 
 const HomeVideoSection: React.FC = () => {
     const { locale } = useLocale();

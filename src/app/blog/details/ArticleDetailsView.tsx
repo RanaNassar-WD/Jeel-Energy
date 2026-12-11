@@ -1,6 +1,6 @@
 import Breadcrumb from "@/components/common/Breadcrumb";
 import type { Article } from "@/services/article-api";
-import { getDictionary } from "../../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 import Image from "next/image";
 import type { FC } from "react";
 import { getLocalizedField, type Locale } from "@/utils/locale";

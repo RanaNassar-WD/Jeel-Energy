@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useLocale } from "@/contexts/LocaleContext";
-import { getDictionary } from "../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 import { getSocialHref, SOCIAL_PLATFORMS, type ContactDetails } from "@/components/common/Contacts";
 import type { ServiceSummary } from "@/services/service-api";
 
@@ -44,7 +44,7 @@ function reducer(state: State, action: Action): State {
     }
 }
 
-const Header6: React.FC<{
+const Header: React.FC<{
     contacts: ContactDetails;
     services: ServiceSummary[];
     servicesStatus: ServicesStatus;
@@ -414,4 +414,4 @@ const Header6: React.FC<{
     )
 }
 
-export default Header6
+export default Header

@@ -7,7 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore, { Autoplay, EffectFade, Navigation, Pagination } from "swiper";
 import type { SwiperOptions } from "swiper/types";
 import { useLocale } from "@/contexts/LocaleContext";
-import { getDictionary } from "../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 import type { ServiceSummary } from "@/services/service-api";
 
 const localServiceImages = [

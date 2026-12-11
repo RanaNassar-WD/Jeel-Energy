@@ -1,9 +1,9 @@
 
 "use client";
-import ScrollCircleProgress from "@/utils/ScrollCircleProgess";
-import useButtonHoverEffect from "@/customHooks/useButtonHoverEffect";
-import useMagneticHover from "@/customHooks/useMagneticHover";
-import { useMagicCursor } from "@/customHooks/useMagicCursor";
+import ScrollCircleProgress from "@/components/common/ScrollCircleProgress";
+import useButtonHoverEffect from "@/hooks/useButtonHoverEffect";
+import useMagneticHover from "@/hooks/useMagneticHover";
+import { useMagicCursor } from "@/hooks/useMagicCursor";
 import { useEffect } from "react";
 import handleAnimation from "@/utils/handleAnimation";
 import { usePathname } from "next/navigation";

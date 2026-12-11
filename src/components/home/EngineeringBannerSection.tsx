@@ -1,11 +1,11 @@
 
 "use client"
-import { useCircularTextByClass } from '@/customHooks/useCircularTextByClass';
+import { useCircularTextByClass } from "@/hooks/useCircularTextByClass";
 import Link from 'next/link';
 import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap';
 import { useLocale } from '@/contexts/LocaleContext';
-import { getDictionary } from "../../../public/locales/dictionaries";
+import { getDictionary } from "@/locales/dictionaries";
 
 const EngineeringBannerSection = () => {
     useCircularTextByClass("circular-text");

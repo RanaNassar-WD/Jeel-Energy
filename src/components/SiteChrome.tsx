@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Header6 from "@/components/header/Header6";
-import Footer6 from "@/components/footer/Footer6";
+import Header from "@/components/header/Header";
+import Footer from "@/components/footer/Footer";
 import { EMPTY_CONTACTS, getContacts } from "@/services/contact-api";
 import { getAllServices } from "@/services/service-api";
 import { getRequestLocale } from "@/services/request-locale";
@@ -25,9 +25,9 @@ export default async function SiteChrome({ children }: { children: ReactNode }) 
 
     return (
         <>
-            <Header6 contacts={contacts} services={services} servicesStatus={status} />
+            <Header contacts={contacts} services={services} servicesStatus={status} />
             {children}
-            <Footer6 contacts={contacts} locale={locale} />
+            <Footer contacts={contacts} locale={locale} />
         </>
     );
 }
