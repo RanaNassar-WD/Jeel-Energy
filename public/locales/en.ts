@@ -21,16 +21,17 @@ export const en = {
         switchLabel: "العربية",
     },
     banner: {
-        title: "Jeel Energy Modern Factory Innovative Facility.",
+        title: "Jeel Energy Modern Industrial Innovative Facility.",
         services: "Our Services",
         discuss: "Let's Discuss",
     },
     about: {
         header: "Our Success",
-        title: "Combining Engineering industry, And factory experties",
+        title: "Combining Engineering industry, And  experties",
         description: "We understand your needs and deliver practical engineering solutions through expertise, innovation, and dependable support.",
         yearsOfExperience: "Years Of Experience",
         greenSpaces: "Green Spaces",
+        skilledProfessionals: "Skilled Professionals",
         projectsCompleted: "Projects Completed",
         happyClients: "Happy Clients",
         projects: "Projects",
@@ -38,7 +39,7 @@ export const en = {
     services: {
         eyebrow: "Best Solutions",
         title: "Our Services",
-        description: "We understand your needs and deliver practical engineering solutions through expertise, innovation, and dependable support.",
+        description: "We understand your needs and deliver practical  solutions through expertise .",
         viewDetails: "View Details",
         drillingMachinesRental: "Drilling Machines Rental",
         manufacturingMachineShop: "Manufacturing & Machine Shop",

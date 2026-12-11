@@ -70,14 +70,14 @@ const HomeAboutSection: FC<{ about: AboutContent | null; locale: Locale }> = ({ 
                                         <div className="number">
                                             <Counter
                                                 start={0}
-                                                end={5}
+                                                end={50}
                                                 speed={45}
                                                 as="h2"
                                                 className="counter"
                                             />
                                             <span>+</span>
                                         </div>
-                                        <span>{aboutText.greenSpaces}</span>
+                                        <span>{aboutText.skilledProfessionals}</span>
                                     </div>
                                 </div>
                                 <div className="col-lg-4 col-md-4 col-sm-6 d-flex justify-content-center divider">
@@ -85,7 +85,7 @@ const HomeAboutSection: FC<{ about: AboutContent | null; locale: Locale }> = ({ 
                                         <div className="number">
                                             <Counter
                                                 start={0}
-                                                end={15}
+                                                end={25}
                                                 speed={15}
                                                 as="h2"
                                                 className="counter"

@@ -7759,6 +7759,12 @@ html[dir="rtl"] .home6-blog-section .section-title .primary-btn6 svg {
   margin-top: 20px;
 }
 
+.service-details-page-wrap .service-details-img.service-upload-image {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
 @media (max-width: 991px) {
   .service-details-page-wrap .service-details-img {
     margin-top: 0;
@@ -7767,6 +7773,14 @@ html[dir="rtl"] .home6-blog-section .section-title .primary-btn6 svg {
 
 .service-details-page-wrap .service-details-img img {
   border-radius: 20px 0 20px 20px;
+}
+
+.service-details-page-wrap .service-details-img.service-upload-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
 }
 
 @media (max-width: 991px) {

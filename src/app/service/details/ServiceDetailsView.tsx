@@ -53,7 +53,7 @@ const ServiceDetailsContent: FC<{ state: ServiceState; locale: Locale }> = ({ st
                                 </div>
                                 {service.file_name && (
                                     <div className="col-lg-4">
-                                        <div className="service-details-img">
+                                        <div className="service-details-img service-upload-image">
                                             <Image
                                                 width={960}
                                                 height={470}
@@ -72,7 +72,7 @@ const ServiceDetailsContent: FC<{ state: ServiceState; locale: Locale }> = ({ st
                         const detailDescription = field(detail.description_en, detail.description_ar);
                         const image = detail.file_name ? (
                             <div className="col-lg-4" key={`${detail.id}-image`}>
-                                <div className="service-details-img">
+                                <div className="service-details-img service-upload-image">
                                     <Image
                                         width={960}
                                         height={470}
