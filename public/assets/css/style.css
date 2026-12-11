@@ -5002,18 +5002,18 @@ header.style-1.engineering-header .nav-right .right-sidebar-button span {
 }
 
 .footer-section.style-5 .footer-wrapper .footer-menu-and-address-wrap .footer-logo-area .footer-logo img {
-  width: 140px;
+  width: 220px;
 }
 
 @media (max-width: 1199px) {
   .footer-section.style-5 .footer-wrapper .footer-menu-and-address-wrap .footer-logo-area .footer-logo img {
-    width: 120px;
+    width: 180px;
   }
 }
 
 @media (max-width: 576px) {
   .footer-section.style-5 .footer-wrapper .footer-menu-and-address-wrap .footer-logo-area .footer-logo img {
-    width: 100px;
+    width: 150px;
   }
 }
 

@@ -78,7 +78,7 @@ const Footer = ({ contacts, locale }: { contacts: ContactDetails; locale: Locale
                             <div className="col-lg-4 col-md-6">
                                 <div className="footer-logo-area">
                                     <Link href="/" className="footer-logo">
-                                        <Image width={300} height={100} src="/assets/img/footer-logo.svg" alt="" />
+                                        <Image width={500} height={200} src="/assets/img/jeel-energy-logo-white-text.png" alt="" />
                                     </Link>
                                     <p>{footerText.description}</p>
                                     <div className="established">

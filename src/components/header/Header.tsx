@@ -130,7 +130,7 @@ const Header: React.FC<{
                 <div className="right-sidebar-menu-wrap">
                     <div className="sidebar-logo-area d-flex justify-content-between align-items-center">
                         <div>
-                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/header-logo2.svg" /></Link>
+                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/jeel-energy-logo-original-transparent.png" /></Link>
 
                         </div>
                         <div className="right-sidebar-close-btn" onClick={toggleRightSidebar}>
@@ -272,7 +272,7 @@ const Header: React.FC<{
                 <header className="style-1 engineering-header">
                     <div className="container-fluid d-flex flex-nowrap align-items-center justify-content-between">
                         <div className="company-logo">
-                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/header-logo-white2.svg" /></Link>
+                            <Link href="/"><Image width={157} height={34} alt="image" src="/assets/img/jeel-energy-logo-white-text.png" /></Link>
 
                         </div>
 
@@ -280,7 +280,7 @@ const Header: React.FC<{
 
                             <div className="mobile-logo-area d-lg-none d-flex align-items-center justify-content-between">
                                 <Link href="/" className="mobile-logo-wrap">
-                                    <Image width={157} height={34} alt="image" className="img-fluid" src="/assets/img/header-logo2.svg" />
+                                    <Image width={157} height={34} alt="image" className="img-fluid" src="/assets/img/jeel-energy-logo-original-transparent.png" />
                                 </Link>
 
                                 <div className="menu-close-btn" onClick={toggleSidebar}>
