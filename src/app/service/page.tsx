@@ -1,27 +1,13 @@
-import { Suspense } from "react";
+"use client";
+
+import { useApiResource } from "@/hooks/useApiResource";
 import ServicePageClient from "./ServicePageClient";
-import { getAllServices, type ServiceSummary } from "@/services/service-api";
-
-type LoadStatus = "ready" | "error";
-
-async function ServicePageData() {
-    let services: ServiceSummary[] = [];
-    let status: LoadStatus = "ready";
-
-    try {
-        services = await getAllServices();
-    } catch (error) {
-        console.error("Failed to load services.", error);
-        status = "error";
-    }
-
-    return <ServicePageClient services={services} status={status} />;
-}
+import { getAllServices } from "@/services/service-api";
 
 export default function ServicePage() {
-    return (
-        <Suspense fallback={<ServicePageClient services={[]} status="loading" />}>
-            <ServicePageData />
-        </Suspense>
-    );
+    const services = useApiResource(getAllServices, "Failed to load services.");
+    return <ServicePageClient
+        services={services.status === "ready" ? services.data : []}
+        status={services.status}
+    />;
 }

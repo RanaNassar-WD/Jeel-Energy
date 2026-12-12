@@ -1,4 +1,7 @@
-import { Suspense } from "react";
+"use client";
+
+import { useApiResource } from "@/hooks/useApiResource";
+import { useLocale } from "@/contexts/LocaleContext";
 import EngineeringBannerSection from "@/components/home/EngineeringBannerSection";
 import HomeAboutSection from "@/components/home/HomeAboutSection";
 import HomeBlogSection from "@/components/home/HomeBlogSection";
@@ -6,61 +9,33 @@ import HomeContactSection from "@/components/home/HomeContactSection";
 import HomeServiceSection from "@/components/home/HomeServiceSection";
 import HomeVideoSection from "@/components/home/HomeVideoSection";
 import { getAboutContent } from "@/services/about-api";
-import type { AboutContent } from "@/services/about-api";
-import { getAllArticles, type Article } from "@/services/article-api";
-import { getAllServices, type ServiceSummary } from "@/services/service-api";
-import { getRequestLocale } from "@/services/request-locale";
+import { getAllArticles } from "@/services/article-api";
+import { getAllServices } from "@/services/service-api";
 
-async function HomeAboutData({ locale }: { locale: "en" | "ar" }) {
-     let about: AboutContent | null = null;
-     try {
-          about = await getAboutContent();
-     } catch (error) {
-          console.error("Unable to load about content.", error);
-     }
-     return <HomeAboutSection about={about} locale={locale} />;
-}
+export default function Home() {
+     const { locale } = useLocale();
+     const about = useApiResource(getAboutContent, "Unable to load about content.");
+     const services = useApiResource(getAllServices, "Failed to load services.");
+     const articles = useApiResource(getAllArticles, "Failed to load articles.");
 
-async function HomeServiceData() {
-     let services: ServiceSummary[] = [];
-     let status: "ready" | "error" = "ready";
-     try {
-          services = await getAllServices();
-     } catch (error) {
-          console.error("Failed to load services.", error);
-          status = "error";
-     }
-     return <HomeServiceSection services={services} status={status} />;
-}
-
-async function HomeBlogData({ locale }: { locale: "en" | "ar" }) {
-     let articles: Article[] = [];
-     let status: "ready" | "error" = "ready";
-     try {
-          articles = await getAllArticles();
-     } catch (error) {
-          console.error("Failed to load articles.", error);
-          status = "error";
-     }
-     return <HomeBlogSection articles={articles.slice(0, 2)} status={status} locale={locale} />;
-}
-
-export default async function Home() {
-     const locale = await getRequestLocale();
      return (
           <>
                <EngineeringBannerSection />
-               <Suspense fallback={<HomeAboutSection about={null} locale={locale} />}>
-                    <HomeAboutData locale={locale} />
-               </Suspense>
-               <Suspense fallback={<HomeServiceSection services={[]} status="loading" />}>
-                    <HomeServiceData />
-               </Suspense>
+               <HomeAboutSection
+                    about={about.status === "ready" ? about.data : null}
+                    locale={locale}
+               />
+               <HomeServiceSection
+                    services={services.status === "ready" ? services.data : []}
+                    status={services.status}
+               />
                <HomeVideoSection />
                <HomeContactSection />
-               <Suspense fallback={<HomeBlogSection articles={[]} status="loading" locale={locale} />}>
-                    <HomeBlogData locale={locale} />
-               </Suspense>
+               <HomeBlogSection
+                    articles={articles.status === "ready" ? articles.data.slice(0, 2) : []}
+                    status={articles.status}
+                    locale={locale}
+               />
           </>
      );
 }

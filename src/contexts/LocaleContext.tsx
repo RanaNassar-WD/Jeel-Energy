@@ -1,7 +1,6 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useRef, useSyncExternalStore } from "react";
-import { useRouter } from "next/navigation";
 import { getLocalizedField, LOCALE_COOKIE_NAME, type Locale } from "@/utils/locale";
 
 export type { Locale } from "@/utils/locale";
@@ -30,7 +29,6 @@ export function LocaleProvider({
     initialLocale: Locale;
     hasLocaleCookie: boolean;
 }) {
-    const router = useRouter();
     const localeOverride = useRef<Locale | null>(null);
     const getLocaleSnapshot = useCallback((): Locale => {
         if (localeOverride.current) {
@@ -58,7 +56,6 @@ export function LocaleProvider({
         window.localStorage.setItem(LOCALE_COOKIE_NAME, nextLocale);
         document.cookie = `${LOCALE_COOKIE_NAME}=${nextLocale}; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
         localeSubscribers.forEach((listener) => listener());
-        router.refresh();
     };
 
     useEffect(() => {
@@ -74,10 +71,7 @@ export function LocaleProvider({
         const legacyLocale = savedLocale === "ar" ? "ar" : "en";
         window.localStorage.setItem(LOCALE_COOKIE_NAME, legacyLocale);
         document.cookie = `${LOCALE_COOKIE_NAME}=${legacyLocale}; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
-        if (legacyLocale !== initialLocale) {
-            router.refresh();
-        }
-    }, [hasLocaleCookie, initialLocale, router]);
+    }, [hasLocaleCookie, initialLocale]);
 
     const field = (english: string | null | undefined, arabic: string | null | undefined) => {
         return getLocalizedField(locale, english, arabic);

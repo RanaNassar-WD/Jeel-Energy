@@ -63,10 +63,11 @@ function parseContacts(value: unknown): ContactDetails {
     };
 }
 
-export async function getContacts(): Promise<ContactDetails> {
+export async function getContacts(signal?: AbortSignal): Promise<ContactDetails> {
     const response = await fetch(getApiUrl("/contacts"), {
         headers: { Accept: "application/json" },
         cache: "no-store",
+        signal,
     });
     if (!response.ok) {
         throw new Error(`Contacts API request failed with status ${response.status}.`);

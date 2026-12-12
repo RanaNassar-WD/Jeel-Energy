@@ -1,27 +1,13 @@
-import { Suspense } from "react";
+"use client";
+
+import { useApiResource } from "@/hooks/useApiResource";
 import BlogPageClient from "./BlogPageClient";
-import { getAllArticles, type Article } from "@/services/article-api";
-
-type LoadStatus = "ready" | "error";
-
-async function BlogPageData() {
-    let articles: Article[] = [];
-    let status: LoadStatus = "ready";
-
-    try {
-        articles = await getAllArticles();
-    } catch (error) {
-        console.error("Failed to load articles.", error);
-        status = "error";
-    }
-
-    return <BlogPageClient articles={articles} status={status} />;
-}
+import { getAllArticles } from "@/services/article-api";
 
 export default function BlogPage() {
-    return (
-        <Suspense fallback={<BlogPageClient articles={[]} status="loading" />}>
-            <BlogPageData />
-        </Suspense>
-    );
+    const articles = useApiResource(getAllArticles, "Failed to load articles.");
+    return <BlogPageClient
+        articles={articles.status === "ready" ? articles.data : []}
+        status={articles.status}
+    />;
 }

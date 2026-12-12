@@ -6,15 +6,9 @@ import "../../public/assets/css/animate.min.css";
 import "../../public/assets/css/swiper-bundle.min.css";
 import "../../public/assets/css/style.css";
 import { alexandria, dmsans, manrope } from "../fonts/font";
-import { Suspense } from "react";
-import { cookies } from "next/headers";
 import ClientRoot from "@/components/ClientRoot";
 import { LocaleProvider } from "@/contexts/LocaleContext";
-import { LOCALE_COOKIE_NAME } from "@/utils/locale";
-import Header from "@/components/header/Header";
-import Footer from "@/components/footer/Footer";
 import SiteChrome from "@/components/SiteChrome";
-import { EMPTY_CONTACTS } from "@/services/contact-api";
 
 export const metadata: Metadata = {
   title: "Jeel Energy",
@@ -25,29 +19,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const savedLocale = (await cookies()).get(LOCALE_COOKIE_NAME)?.value;
-  const hasLocaleCookie = savedLocale === "en" || savedLocale === "ar";
-  const locale = savedLocale === "ar" ? "ar" : "en";
-
   return (
-    <html className={`tt-magic-cursor ${dmsans.variable} ${manrope.variable} ${alexandria.variable}`} lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <html className={`tt-magic-cursor ${dmsans.variable} ${manrope.variable} ${alexandria.variable}`} lang="en" dir="ltr">
       <body>
-        <LocaleProvider initialLocale={locale} hasLocaleCookie={hasLocaleCookie}>
+        <LocaleProvider initialLocale="en" hasLocaleCookie={false}>
           <ClientRoot>
-            <Suspense fallback={
-              <>
-                <Header contacts={EMPTY_CONTACTS} services={[]} servicesStatus="loading" />
-                {children}
-                <Footer contacts={EMPTY_CONTACTS} locale={locale} />
-              </>
-            }>
-              <SiteChrome>{children}</SiteChrome>
-            </Suspense>
+            <SiteChrome>{children}</SiteChrome>
           </ClientRoot>
         </LocaleProvider>
       </body>
