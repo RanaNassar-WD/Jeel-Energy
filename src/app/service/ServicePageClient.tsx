@@ -50,7 +50,7 @@ function ServiceCard({
             data-wow-delay={`${animationDelay}ms`}
             data-wow-duration="1500ms"
         >
-            <div className="blog-card magnetic-item">
+            <div className="blog-card magnetic-item service-listing-card">
                 <div className="blog-img-wrap">
                     <Link className="blog-img" href={href}>
                         <Image width={416} height={230} src={image} alt={title} />
