@@ -17,7 +17,7 @@ export const en = {
         city: "London",
         jeelEnergy: "Jeel Energy",
         copyright: "Copyright 2026",
-        designedBy: "Design By",
+        designedBy: "Design & Developed By",
         switchLabel: "العربية",
     },
     banner: {
@@ -129,7 +129,7 @@ export const en = {
         addressLabel: "ADDRESS",
         sayHello: "SAY HELLO",
         copyright: "Copyright 2026 Jeel Energy",
-        designedBy: "Design By",
+        designedBy: "Design & Developed By",
     }
 
 } as const;

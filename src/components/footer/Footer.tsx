@@ -170,7 +170,7 @@ const Footer = ({ contacts, locale }: { contacts: ContactDetails; locale: Locale
                 <div className="container">
                     <div className="footer-bottom">
                         <div className="copyright-area">
-                            <p>{footerText.copyright} <Link href="/engineering"></Link> | {footerText.designedBy} <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
+                            <p>{footerText.copyright} <Link href="/engineering"></Link> | {footerText.designedBy} <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a> & <a target="_blank" href="https://www.linkedin.com/in/abdelrahman-ramadan-49aba431b/">Abdelrahman Ramadan</a></p>
                         </div>
                     </div>
                 </div>

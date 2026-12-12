@@ -17,7 +17,7 @@ export const ar = {
         city: "لندن",
         jeelEnergy: "جيل للطاقة",
         copyright: "حقوق النشر 2026",
-        designedBy: "صمم بواسطة",
+        designedBy: "صمم وطور بواسطة",
         switchLabel: "EN",
     },
     banner: {
@@ -129,6 +129,6 @@ export const ar = {
         addressLabel: "العنوان",
         sayHello: "راسلونا",
         copyright: "   حقوق النشر 2026 جيل للطاقة",
-        designedBy: "صمم بواسطة",
+        designedBy: "صمم وطور بواسطة",
     }
 } as const;

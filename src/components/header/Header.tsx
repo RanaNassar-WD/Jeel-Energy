@@ -226,7 +226,7 @@ const Header: React.FC<{
 
                     </div>
                     <div className="sidebar-bottom-area">
-                        <p>{headerText.copyright} <Link href="/">{headerText.jeelEnergy}</Link> | {headerText.designedBy} <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a></p>
+                        <p>{headerText.copyright} <Link href="/">{headerText.jeelEnergy}</Link> | {headerText.designedBy} <a target="_blank" href="https://www.linkedin.com/in/rana-nassar-28a601192/">Rana Nassar</a>& <a target="_blank" href="https://www.linkedin.com/in/abdelrahman-ramadan-49aba431b/">Abdelrahman Ramadan</a></p>
                     </div>
                 </div>
             </div>
